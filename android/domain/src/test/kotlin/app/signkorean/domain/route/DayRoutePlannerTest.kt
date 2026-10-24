@@ -71,13 +71,16 @@ class DayRoutePlannerTest {
 
     @Test
     fun `M-06 순서를 바꾸면 새로 생긴 구간만 요청한다`() = runTest {
+        fun walks() = provider.requests.count { it.mode == TravelMode.Walk }
         planner.legs(trip, day("a", "b", "c"))
-        assertEquals(2, provider.requests.size)
+        assertEquals(2, walks())
         planner.legs(trip, day("a", "c", "b", revision = 2))
         // a→c, c→b 둘 다 처음 보는 구간. b→c 결과를 c→b 로 쓰지 않는다(방향이 다르다).
-        assertEquals(4, provider.requests.size)
+        // (a→c 는 가짜 도보 34분이라 대중교통도 한 번 묻는다 — 도보 요청 수로 센다.)
+        assertEquals(4, walks())
+        val all = provider.requests.size
         planner.legs(trip, day("a", "b", "c", revision = 3))
-        assertEquals(4, provider.requests.size, "이미 계산한 구간은 다시 묻지 않는다")
+        assertEquals(all, provider.requests.size, "이미 계산한 구간은 다시 묻지 않는다")
     }
 
     @Test
@@ -193,7 +196,7 @@ class DayRoutePlannerTest {
     }
 
     @Test
-    fun `TRN-03 일정 시각 계산(legs·known)은 늘 도보다`() = runTest {
+    fun `TRN-03 known 은 도보를 아직 모르면 지도에서 본 대중교통 결과로 채우지 않는다`() = runTest {
         planner.plan(trip, day("a", "b"), TravelMode.Transit)
         assertEquals(listOf<Long?>(null), planner.known(trip, day("a", "b")))
     }

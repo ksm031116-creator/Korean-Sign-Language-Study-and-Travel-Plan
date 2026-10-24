@@ -77,6 +77,35 @@ data class DayRoutePlan(val revision: Int, val legs: List<Long?>, val routes: Li
     val complete: Boolean get() = routes.none { it == null }
 }
 
+/**
+ * 일정 구간의 이동 수단 규칙 (QA-14 후속).
+ * 1. 도보 [WALK_SECONDS] 이하 → 도보
+ * 2. 대중교통이 도보보다 빠르면(또는 도보 경로가 없으면) → 대중교통
+ * 3. 도보 [LONG_WALK_SECONDS] 이하 → 도보
+ * 4. 택시가 있으면 → 택시
+ * 5. 그 밖 → 도보(있으면), 없으면 모름
+ */
+object LegModeRule {
+    const val WALK_SECONDS = 20 * 60L
+    const val LONG_WALK_SECONDS = 40 * 60L
+
+    /** [ask] 가 있으면 아직 모르는 수단을 묻고, 없으면(known) 이미 아는 것만 쓴다. */
+    inline fun pick(
+        walk: Route?,
+        transit: () -> Route?,
+        car: () -> Route?,
+        ask: (TravelMode) -> Route? = { null },
+    ): Pair<TravelMode, Route>? {
+        if (walk != null && walk.durationSeconds <= WALK_SECONDS) return TravelMode.Walk to walk
+        val t = transit() ?: ask(TravelMode.Transit)
+        if (t != null && (walk == null || t.durationSeconds < walk.durationSeconds)) return TravelMode.Transit to t
+        if (walk != null && walk.durationSeconds <= LONG_WALK_SECONDS) return TravelMode.Walk to walk
+        val c = car() ?: ask(TravelMode.Car)
+        if (c != null) return TravelMode.Car to c
+        return walk?.let { TravelMode.Walk to it }
+    }
+}
+
 object RouteFreshness {
     fun isCurrent(plan: DayRoutePlan, day: TripDay): Boolean = plan.revision == day.revision
 }
@@ -96,18 +125,48 @@ class DayRoutePlanner(
     private val inflight = mutableMapOf<RouteRequest, CompletableDeferred<RouteResult>>()
     private val lock = Mutex()
 
-    override suspend fun legs(trip: TripId, day: TripDay): List<Long?> = plan(trip, day).legs
+    override suspend fun legs(trip: TripId, day: TripDay): List<Long?> = times(trip, day).legs
 
+    /**
+     * 일정 구간마다 이동 수단을 골라 그 시간으로 계산한다 (QA-14 후속). 걸어서 가까우면 도보, 멀면 더 빠른 대중교통,
+     * 대중교통이 없고 걷기에 너무 멀면 택시. 아무것도 없으면 도보 시간을 그대로 둔다(지어내지 않는다, FR15).
+     */
     override suspend fun times(trip: TripId, day: TripDay): LegTimes {
-        val plan = plan(trip, day)
-        return LegTimes(plan.legs, plan.routes.mapNotNull { it?.attribution?.takeIf(String::isNotBlank) }.distinct())
+        val points = endpoints(day)
+        val chosen = coroutineScope {
+            points.zipWithNext { from, to -> async { if (from == null || to == null) null else choose(from, to) } }.awaitAll()
+        }
+        return LegTimes(
+            legs = chosen.map { it?.second?.durationSeconds },
+            attributions = chosen.mapNotNull { it?.second?.attribution?.takeIf(String::isNotBlank) }.distinct(),
+            modes = chosen.map { it?.first },
+            taxiFares = chosen.map { it?.second?.taxiFareWon },
+        )
     }
 
     override suspend fun known(trip: TripId, day: TripDay): List<Long?> {
         val points = endpoints(day)
         return lock.withLock {
-            points.zipWithNext { from, to -> if (from == null || to == null) null else cache[RouteRequest(from, to)]?.durationSeconds }
+            points.zipWithNext { from, to ->
+                if (from == null || to == null) return@zipWithNext null
+                // 도보를 아직 모르면 비워 둔다. 도보가 가까운지 모르고 대중교통·택시를 쓰지 않는다.
+                val walk = cache[RouteRequest(from, to)] ?: return@zipWithNext null
+                LegModeRule.pick(walk, { cache[RouteRequest(from, to, TravelMode.Transit)] }, { cache[RouteRequest(from, to, TravelMode.Car)] })?.second?.durationSeconds
+            }
         }
+    }
+
+    /** 필요한 수단만 차례로 묻는다. 가까운 도보 구간은 대중교통·택시를 묻지 않는다(쿼터, NFR08). */
+    private suspend fun choose(from: Coordinate, to: Coordinate): Pair<TravelMode, Route>? {
+        val walk = (single(from, to, TravelMode.Walk) as? RouteResult.Found)?.route
+        var transit: Route? = null
+        var car: Route? = null
+        return LegModeRule.pick(
+            walk,
+            { transit },
+            { car },
+            ask = { mode -> (single(from, to, mode) as? RouteResult.Found)?.route.also { if (mode == TravelMode.Transit) transit = it else car = it } },
+        )
     }
 
     /** [mode] 로 기억한 결과를 모두 버린다. 대중교통은 시간대마다 달라서 "다시 계산"이 실제로 다시 묻게 한다(TRN-08). */
