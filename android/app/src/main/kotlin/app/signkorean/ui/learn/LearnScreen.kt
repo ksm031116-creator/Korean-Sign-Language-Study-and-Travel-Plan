@@ -130,7 +130,11 @@ fun LearnScreen(
         onPauseOrDispose { viewModel.onAction(LearnAction.StopAudio) }
     }
     // 화면에 다시 들어올 때마다(SC21 에서 돌아옴 등) 저장 여부를 다시 읽는다. 결제 뒤 보류한 저장이 끝났을 수 있다.
-    LaunchedEffect(Unit) { viewModel.onAction(LearnAction.RefreshBookmarks) }
+    // 다른 탭에서 세션이 바뀌었거나 끝났을 수도 있다. 옛 카드를 그대로 보이지 않게 세션도 다시 확인한다 (QA-01).
+    LaunchedEffect(Unit) {
+        viewModel.onAction(LearnAction.RefreshBookmarks)
+        viewModel.onAction(LearnAction.Resync)
+    }
     LaunchedEffect(viewModel) {
         for (effect in viewModel.effects) {
             when (effect) {

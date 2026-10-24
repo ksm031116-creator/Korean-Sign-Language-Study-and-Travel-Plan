@@ -259,6 +259,10 @@ class LearnViewModel(
             }
             return
         }
+        if (action == LearnAction.Resync) {
+            resync()
+            return
+        }
         if (action == LearnAction.DismissCoach) {
             coach = false
             _state.update { it.copy(showCoach = false) }
@@ -313,8 +317,7 @@ class LearnViewModel(
                 }
                 Result.Gone -> {
                     failed = null
-                    stopMine()
-                    _state.value = LearnUiState(loading = false, noSession = true)
+                    showGone()
                 }
                 Result.Failed -> {
                     failed = action
@@ -332,7 +335,39 @@ class LearnViewModel(
         } catch (e: Exception) {
             null
         }
-        if (current == null) _state.value = LearnUiState(loading = false, noSession = true) else show(current)
+        val mine = session
+        when {
+            current == null -> showGone()
+            // 다른 탭에서 새 세션이 시작돼 이미 끝났다. 남의 결과로 보내지도, 카드 없는 화면을 남기지도 않는다 (QA-01).
+            current.finished && mine != null && current.id != mine.id -> showGone()
+            current.finished -> {
+                show(current)
+                _effects.send(LearnEffect.Finished)
+            }
+            else -> show(current)
+        }
+    }
+
+    private fun showGone() {
+        stopMine()
+        _state.value = LearnUiState(loading = false, noSession = true)
+    }
+
+    /** 화면에 다시 들어왔을 때 저장된 세션과 비교한다. 같으면 뒤집은 면 등 화면 상태를 건드리지 않는다. */
+    private fun resync() {
+        val mine = session ?: return
+        if (_state.value.loading || _state.value.saving) return
+        viewModelScope.launch {
+            val current = try {
+                sessions.current()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                return@launch
+            }
+            if (current?.id == mine.id && current.decisionSeq == mine.decisionSeq) return@launch
+            reloadSession()
+        }
     }
 
     private fun announce(action: LearnAction): UiText? = when (action) {
