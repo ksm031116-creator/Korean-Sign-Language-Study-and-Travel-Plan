@@ -92,6 +92,9 @@ sealed interface LearnAction {
 
     /** 화면에 다시 들어왔을 때(SC21 에서 결제 뒤 돌아옴 등) 저장 여부를 다시 읽는다. */
     data object RefreshBookmarks : LearnAction
+
+    /** 화면에 다시 들어왔을 때. 다른 탭에서 세션이 바뀌었거나 끝났을 수 있다 (QA-01). */
+    data object Resync : LearnAction
 }
 
 /** 한 번만 처리할 일. 화면 재구성으로 두 번 처리되지 않게 Channel 로 낸다 (설계서 §5.3). */
@@ -275,7 +278,7 @@ class LearnViewModel(
             LearnAction.Undo -> if (s.canUndo) save(action)
             LearnAction.Retry -> failed?.let { save(it) }
             LearnAction.DismissCoach, LearnAction.PlayAudio, LearnAction.StopAudio, LearnAction.ToggleBookmark,
-            LearnAction.RefreshBookmarks -> Unit // 위에서 처리했다
+            LearnAction.RefreshBookmarks, LearnAction.Resync -> Unit // 위에서 처리했다
         }
     }
 

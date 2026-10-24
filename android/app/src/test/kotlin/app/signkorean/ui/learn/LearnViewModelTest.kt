@@ -167,6 +167,50 @@ class LearnViewModelTest {
         assertEquals(1, vm.state.value.decisions)
     }
 
+    /** 다른 탭에서 세션 B 를 시작해 끝냈다. 세션 A 를 보던 이 화면은 B 로 바뀐 사실을 모른다. */
+    private suspend fun replacedByFinishedSession() {
+        val b = StartSession(sessions, states, tx, SequentialIdGenerator("b"))(SessionSource.Saved, Mode.All, cards.takeLast(1), true) as StartOutcome.Started
+        JudgeCard(sessions, states, tx, clock)(b.session.id, 0, Verdict.Know)
+    }
+
+    @Test
+    fun `QA-01 다른 곳에서 새 세션이 시작돼 끝나면 옛 화면의 판정은 빈 카드가 아니라 돌아갈 길을 보인다`() = runTest {
+        val vm = viewModel()
+        replacedByFinishedSession()
+        vm.onAction(LearnAction.Judge(Verdict.Know))
+        val s = vm.state.value
+        assertTrue("카드도 결과 이동도 없는 빈 화면이면 안 된다", s.noSession)
+        assertNull("남의 세션 결과로 보내지 않는다", vm.effects.tryReceive().getOrNull())
+    }
+
+    @Test
+    fun `QA-01 화면에 다시 들어오면 세션이 바뀌었는지 확인해 옛 카드를 보이지 않는다`() = runTest {
+        val vm = viewModel()
+        replacedByFinishedSession()
+        vm.onAction(LearnAction.Resync)
+        assertTrue(vm.state.value.noSession)
+        assertNull(vm.state.value.card)
+    }
+
+    @Test
+    fun `QA-01 다시 들어왔을 때 같은 세션이 다른 화면에서 끝났으면 결과로 보낸다`() = runTest {
+        val vm = viewModel()
+        val s = sessions.current()!!
+        val judge = JudgeCard(sessions, states, tx, clock)
+        judge(s.id, 0, Verdict.Know); judge(s.id, 1, Verdict.Know); judge(s.id, 2, Verdict.Know)
+        vm.onAction(LearnAction.Resync)
+        assertEquals(LearnEffect.Finished, vm.effects.tryReceive().getOrNull())
+    }
+
+    @Test
+    fun `QA-01 다시 들어왔을 때 세션이 그대로면 화면을 건드리지 않는다`() = runTest {
+        val vm = viewModel()
+        vm.onAction(LearnAction.Flip)
+        vm.onAction(LearnAction.Resync)
+        assertEquals(Face.Back, vm.state.value.face)
+        assertEquals(CardId("t-market-1"), vm.state.value.card?.id)
+    }
+
     @Test
     fun `콘텐츠를 읽지 못하면 멈추지 않고 다시 시도로 다시 읽는다 (리뷰 HIGH-4)`() = runTest {
         StartSession(sessions, states, tx, SequentialIdGenerator())(SessionSource.Basics, Mode.All, cards, false)
