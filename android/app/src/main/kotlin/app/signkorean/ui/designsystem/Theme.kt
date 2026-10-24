@@ -10,6 +10,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import kotlin.math.max
@@ -74,11 +75,17 @@ object Contrast {
 
 val LocalSignKoreanTokens = staticCompositionLocalOf { SignKoreanTokens.Light }
 
+/**
+ * 제목 줄바꿈. 일본어는 글자 단위로 끊겨 "歩こ/う。"처럼 한두 글자가 다음 줄에 남았다 (QA-19). 문절 단위로 끊는다
+ * (Android 13+ 에서 동작, 그 아래는 무시된다). 라틴 문자는 원래대로 단어 단위다.
+ */
+private val HeadingLineBreak = LineBreak.Heading.copy(wordBreak = LineBreak.WordBreak.Phrase)
+
 /** 본문 16sp, 제목 20~24sp (PRD UX06). */
 private val SignKoreanTypography = Typography(
-    headlineSmall = TextStyle(fontSize = 24.sp, lineHeight = 32.sp, fontWeight = FontWeight.SemiBold),
-    titleLarge = TextStyle(fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold),
-    titleMedium = TextStyle(fontSize = 20.sp, lineHeight = 26.sp, fontWeight = FontWeight.SemiBold),
+    headlineSmall = TextStyle(fontSize = 24.sp, lineHeight = 32.sp, fontWeight = FontWeight.SemiBold, lineBreak = HeadingLineBreak),
+    titleLarge = TextStyle(fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold, lineBreak = HeadingLineBreak),
+    titleMedium = TextStyle(fontSize = 20.sp, lineHeight = 26.sp, fontWeight = FontWeight.SemiBold, lineBreak = HeadingLineBreak),
     bodyLarge = TextStyle(fontSize = 16.sp, lineHeight = 24.sp),
     bodyMedium = TextStyle(fontSize = 16.sp, lineHeight = 22.sp),
     labelLarge = TextStyle(fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold),
