@@ -81,15 +81,24 @@ val LocalSignKoreanTokens = staticCompositionLocalOf { SignKoreanTokens.Light }
  */
 private val HeadingLineBreak = LineBreak.Heading.copy(wordBreak = LineBreak.WordBreak.Phrase)
 
+/** 본문·라벨도 문절 단위로 끊는다. 「まず目に / する看板です」처럼 낱말 가운데서 끊기지 않게 (QA-19 후속). */
+private val BodyLineBreak = LineBreak.Paragraph.copy(wordBreak = LineBreak.WordBreak.Phrase)
+
+private val MaterialDefaults = Typography()
+
 /** 본문 16sp, 제목 20~24sp (PRD UX06). */
 private val SignKoreanTypography = Typography(
     headlineSmall = TextStyle(fontSize = 24.sp, lineHeight = 32.sp, fontWeight = FontWeight.SemiBold, lineBreak = HeadingLineBreak),
     titleLarge = TextStyle(fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.SemiBold, lineBreak = HeadingLineBreak),
     titleMedium = TextStyle(fontSize = 20.sp, lineHeight = 26.sp, fontWeight = FontWeight.SemiBold, lineBreak = HeadingLineBreak),
-    bodyLarge = TextStyle(fontSize = 16.sp, lineHeight = 24.sp),
-    bodyMedium = TextStyle(fontSize = 16.sp, lineHeight = 22.sp),
-    labelLarge = TextStyle(fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold),
-    labelMedium = TextStyle(fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium),
+    bodyLarge = TextStyle(fontSize = 16.sp, lineHeight = 24.sp, lineBreak = BodyLineBreak),
+    bodyMedium = TextStyle(fontSize = 16.sp, lineHeight = 22.sp, lineBreak = BodyLineBreak),
+    labelLarge = TextStyle(fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, lineBreak = BodyLineBreak),
+    labelMedium = TextStyle(fontSize = 14.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium, lineBreak = BodyLineBreak),
+    // 크기는 Material 기본값 그대로, 줄바꿈만 맞춘다.
+    titleSmall = MaterialDefaults.titleSmall.copy(lineBreak = HeadingLineBreak),
+    bodySmall = MaterialDefaults.bodySmall.copy(lineBreak = BodyLineBreak),
+    labelSmall = MaterialDefaults.labelSmall.copy(lineBreak = BodyLineBreak),
 )
 
 @Composable
