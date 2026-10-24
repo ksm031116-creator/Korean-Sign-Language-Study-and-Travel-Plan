@@ -87,7 +87,7 @@ test('8초 안에 답이 없으면 UPSTREAM_TIMEOUT', async () => {
 test('잘못된 요청 - 좌표가 없거나 도보가 아니면 INVALID_INPUT, 카카오에 묻지 않는다', async () => {
   const fetch = fakeFetch(async () => ({ body: KAKAO_OK }));
   const handler = createHandler({ kakaoKey: 'k', fetch });
-  for (const body of [{}, { ...walk, mode: 'car' }, { ...walk, origin: { lat: 'x', lng: 1 } }]) {
+  for (const body of [{}, { ...walk, mode: 'bike' }, { ...walk, origin: { lat: 'x', lng: 1 } }]) {
     const res = await call(handler, 'POST', '/v1/routes', body);
     assert.equal(res.status, 400);
     assert.equal(res.body.error.code, 'INVALID_INPUT');
@@ -346,4 +346,50 @@ test('KRL 같은 이름이 여럿이면 가장 가까운 장소, 대소문자·�
   assert.deepEqual(res.body, { url: 'https://place.map.kakao.com/2' });
   const nfd = fakeFetch(() => ({ body: { documents: [{ id: '3', place_name: '경복궁'.normalize('NFD') }] } }));
   assert.equal((await call(createHandler({ kakaoKey: 'k', fetch: nfd }), 'POST', '/v1/places/kakao-page', PAGE)).status, 200);
+});
+
+// ---------- 택시(자동차) — 카카오모빌리티 길찾기 ----------
+
+const KAKAO_CAR = {
+  trans_id: 't',
+  routes: [{
+    result_code: 0,
+    result_msg: '길찾기 성공',
+    summary: { distance: 18315, duration: 2361, fare: { taxi: 22400, toll: 0 } },
+    sections: [{ roads: [{ vertexes: [126.99, 37.57, 126.991, 37.571] }, { vertexes: [126.991, 37.571, 126.985, 37.575] }] }],
+  }],
+};
+const carReq = { ...walk, mode: 'car' };
+
+test('CAR 택시 - 카카오모빌리티 자동차 길찾기의 거리·시간·택시 요금·경로를 넘긴다', async () => {
+  const fetch = fakeFetch(async () => ({ body: KAKAO_CAR }));
+  const res = await call(createHandler({ kakaoKey: 'k', fetch }), 'POST', '/v1/routes', carReq);
+  assert.equal(res.status, 200);
+  const url = new URL(fetch.calls[0].url);
+  assert.equal(url.origin + url.pathname, 'https://apis-navi.kakaomobility.com/v1/directions');
+  assert.equal(url.searchParams.get('origin'), '126.99,37.57');
+  assert.equal(url.searchParams.get('destination'), '126.985,37.575');
+  assert.equal(fetch.calls[0].init.headers.Authorization, 'KakaoAK k');
+  assert.equal(res.body.distance_m, 18315);
+  assert.equal(res.body.duration_s, 2361);
+  assert.deepEqual(res.body.path, [[37.57, 126.99], [37.571, 126.991], [37.575, 126.985]]);
+  assert.equal(res.body.attribution, 'Kakao Mobility');
+  assert.deepEqual(res.body.car, { taxi_fare_won: 22400 });
+});
+
+test('CAR 길이 없으면(result_code 가 0 이 아님) NO_DATA', async () => {
+  const fetch = fakeFetch(async () => ({ body: { trans_id: 't', routes: [{ result_code: 104, result_msg: '출발지와 도착지가 5 m 이내로 설정된 경우 경로를 탐색할 수 없음' }] } }));
+  const res = await call(createHandler({ kakaoKey: 'k', fetch }), 'POST', '/v1/routes', carReq);
+  assert.equal(res.status, 422);
+  assert.equal(res.body.error.code, 'NO_DATA');
+});
+
+test('CAR 응답 모양이 깨지면 UPSTREAM_ERROR, 택시 요금이 없으면 null', async () => {
+  const broken = await call(createHandler({ kakaoKey: 'k', fetch: fakeFetch(async () => ({ body: { routes: 'x' } })) }), 'POST', '/v1/routes', carReq);
+  assert.equal(broken.status, 502);
+  const noFare = structuredClone(KAKAO_CAR);
+  delete noFare.routes[0].summary.fare;
+  const res = await call(createHandler({ kakaoKey: 'k', fetch: fakeFetch(async () => ({ body: noFare })) }), 'POST', '/v1/routes', carReq);
+  assert.equal(res.status, 200);
+  assert.deepEqual(res.body.car, { taxi_fare_won: null });
 });
