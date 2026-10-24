@@ -407,6 +407,7 @@
     <plurals name="study_count">
         <item quantity="other">この日の看板 %d 枚</item>
     </plurals>
+    <string name="study_no_stops">この日に場所を追加すると、その場所の看板を練習できます。</string>
     <string name="study_no_cards">学習カードがありません。この日の場所にはまだ看板がありません。</string>
     <string name="study_start">始める</string>
     <string name="settings_title">設定</string>

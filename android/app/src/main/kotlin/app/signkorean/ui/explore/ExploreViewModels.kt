@@ -150,7 +150,8 @@ class ExploreViewModel(
                         basicsPreview = basics.take(3),
                         areas = filter(it.query),
                         basicsMatches = basicsMatch(it.query),
-                        resume = session?.let { s -> resumeOf(s, pack) },
+                        // 하나도 판정하지 않은 세션은 이어 할 것이 없다. "0/10" 배너를 띄우지 않는다 (QA-28).
+                        resume = session?.takeIf { s -> s.decisions.isNotEmpty() }?.let { s -> resumeOf(s, pack) },
                     )
                 }
             } catch (e: CancellationException) {

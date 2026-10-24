@@ -447,6 +447,7 @@
         <item quantity="one">%d sign for this day</item>
         <item quantity="other">%d signs for this day</item>
     </plurals>
+    <string name="study_no_stops">Add places to this day to practice their signs.</string>
     <string name="study_no_cards">No study cards. The places on this day have no signs yet.</string>
     <string name="study_start">Start</string>
     <string name="settings_title">Settings</string>

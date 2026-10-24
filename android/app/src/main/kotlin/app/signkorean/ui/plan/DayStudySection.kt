@@ -83,6 +83,10 @@ fun DayStudyContent(state: DayStudyUiState, onAction: (DayStudyAction) -> Unit) 
             app.signkorean.ui.designsystem.QuietButton(stringResource(R.string.common_retry), onClick = { onAction(DayStudyAction.Refresh) })
             return@Column
         }
+        if (state.noStops) {
+            Text(stringResource(R.string.study_no_stops), style = MaterialTheme.typography.bodyMedium, color = t.muted)
+            return@Column
+        }
         if (state.noCards) {
             // T-15: 지어내지 않고 이유를 말한다.
             Text(stringResource(R.string.study_no_cards), style = MaterialTheme.typography.bodyMedium, color = t.muted)

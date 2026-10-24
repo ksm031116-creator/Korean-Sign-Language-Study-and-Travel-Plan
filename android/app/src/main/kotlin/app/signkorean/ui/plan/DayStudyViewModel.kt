@@ -44,10 +44,10 @@ data class DayStudyUiState(
     /** 그날 장소 수. 0 이면 "간판 없음"이 아니라 "장소를 추가하라"로 안내한다 (QA-29). */
     val stopCount: Int = 0,
 ) {
-    /** 그날 장소에 카드가 없다(T-15). */
-    val noCards: Boolean get() = !loading && !loadFailed && cardCount == 0
+    /** 그날 장소는 있는데 그 장소들에 카드가 없다(T-15). */
+    val noCards: Boolean get() = !loading && !loadFailed && stopCount > 0 && cardCount == 0
     /** 그날 장소가 없다 (QA-29). */
-    val noStops: Boolean get() = false
+    val noStops: Boolean get() = !loading && !loadFailed && stopCount == 0
     val canReview: Boolean get() = learningCount > 0
 }
 
@@ -112,6 +112,7 @@ class DayStudyViewModel(
             _state.update {
                 it.copy(
                     loading = false, loadFailed = false, locked = locked, cardCount = cards.size, learningCount = learning,
+                    stopCount = day?.stops?.size ?: 0,
                     // 복습할 카드가 없어졌으면 All 로 돌린다.
                     mode = if (learning == 0) Mode.All else it.mode,
                 )
@@ -150,7 +151,7 @@ class DayStudyViewModel(
             viewModelScope.launch { _effects.send(DayStudyEffect.Upgrade(UpgradeFeature.Plan)) }
             return
         }
-        if (s.noCards) return
+        if (s.noCards || s.noStops) return
         _state.update { it.copy(busy = true, confirmReplace = false, message = null) }
         viewModelScope.launch {
             val outcome = try {

@@ -114,6 +114,8 @@ class DayStudyViewModelTest {
         val vm = vm(trip())
         assertTrue(vm.state.value.noStops)
         assertFalse("장소가 없는 것과 장소에 간판이 없는 것은 다르다", vm.state.value.noCards)
+        vm.onAction(DayStudyAction.Start)
+        assertNull("장소가 없으면 세션을 만들지 않는다", sessions.current())
     }
 
     @Test
