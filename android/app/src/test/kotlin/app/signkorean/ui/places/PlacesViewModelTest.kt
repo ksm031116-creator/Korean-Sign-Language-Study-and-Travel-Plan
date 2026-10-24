@@ -216,6 +216,16 @@ class PlacesViewModelTest {
     }
 
     @Test
+    fun `QA-11 교체를 묻는 대화상자에서 Keep 은 지금 세션을 이어서 연다`() = runTest {
+        start(SessionSource.Basics, app.signkorean.domain.learning.Mode.All, listOf(restroom), replaceUnfinished = false)
+        val vm = detail()
+        vm.onAction(PlaceDetailAction.Practice)
+        vm.onAction(PlaceDetailAction.KeepSession)
+        assertEquals(PlaceDetailEffect.OpenLearn, vm.effects.tryReceive().getOrNull())
+        assertEquals(SessionSource.Basics, sessions.current()?.source)
+    }
+
+    @Test
     fun `SC07 없는 장소는 빈 상태`() = runTest {
         assertTrue(detail("nope").state.value.missing)
     }

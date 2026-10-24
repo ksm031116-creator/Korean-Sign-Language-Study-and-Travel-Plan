@@ -169,4 +169,16 @@ class SavedViewModelTest {
         vm.onAction(SavedAction.KeepSession)
         assertEquals(SavedEffect.OpenLearn, vm.effects.tryReceive().getOrNull())
     }
+
+    @Test
+    fun `QA-11 다른 곳에서 시작한 학습이 진행 중이어도 Keep 은 그 학습을 이어서 연다`() = runTest {
+        save("b01", "b02")
+        StartSession(sessions, states, FakeTransactionRunner(states, sessions), SequentialIdGenerator("x"))(SessionSource.Basics, app.signkorean.domain.learning.Mode.All, listOf(exit), false)
+        val vm = vm()
+        vm.onAction(SavedAction.StartAll)
+        assertTrue(vm.state.value.confirmReplace)
+        vm.onAction(SavedAction.KeepSession)
+        assertEquals(SavedEffect.OpenLearn, vm.effects.tryReceive().getOrNull())
+        assertEquals(SessionSource.Basics, sessions.current()!!.source)
+    }
 }

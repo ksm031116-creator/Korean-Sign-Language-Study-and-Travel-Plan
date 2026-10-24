@@ -174,6 +174,8 @@ class ExploreViewModelsTest {
         basics.onAction(CollectionAction.KeepSession)
         assertFalse(basics.state.value.confirmReplace)
         assertEquals(before, sessions.current())
+        // QA-11: "Keep session / 今の練習を続ける" 는 지금 세션을 이어서 연다(대화상자만 닫지 않는다).
+        assertEquals(CollectionEffect.OpenLearn, basics.effects.tryReceive().getOrNull())
 
         basics.onAction(CollectionAction.Start)
         basics.onAction(CollectionAction.ConfirmReplace)

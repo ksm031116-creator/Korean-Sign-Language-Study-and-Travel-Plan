@@ -145,6 +145,8 @@ class DayStudyViewModelTest {
         vm.onAction(DayStudyAction.KeepSession)
         assertFalse(vm.state.value.confirmReplace)
         assertEquals(SessionSource.Basics, sessions.current()!!.source)
+        // QA-11: 지금 세션을 이어서 연다.
+        assertEquals(listOf<DayStudyEffect>(DayStudyEffect.OpenLearn), vm.effects.drain())
         vm.onAction(DayStudyAction.Start)
         vm.onAction(DayStudyAction.ConfirmReplace)
         assertEquals(TripStudy.source(t.id, d1), sessions.current()!!.source)
