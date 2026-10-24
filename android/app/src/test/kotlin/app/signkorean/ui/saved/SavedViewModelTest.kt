@@ -181,4 +181,16 @@ class SavedViewModelTest {
         assertEquals(SavedEffect.OpenLearn, vm.effects.tryReceive().getOrNull())
         assertEquals(SessionSource.Basics, sessions.current()!!.source)
     }
+
+    @Test
+    fun `QA-31 저장을 해제하면 되돌리기를 보이고, 되돌리면 다시 저장된다`() = runTest {
+        save("b01", "b02")
+        val vm = vm()
+        vm.onAction(SavedAction.Unsave(CardId("b01")))
+        assertEquals(CardId("b01"), vm.state.value.undoable)
+        vm.onAction(SavedAction.UndoUnsave)
+        assertNull(vm.state.value.undoable)
+        assertEquals(setOf("b01", "b02"), vm.state.value.all.map { it.id.value }.toSet())
+        assertEquals(2, store.count())
+    }
 }

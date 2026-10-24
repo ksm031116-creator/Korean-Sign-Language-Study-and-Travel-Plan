@@ -64,6 +64,8 @@ data class SavedUiState(
     val message: UiText? = null,
     /** 지역 필터 칩의 이름(콘텐츠 팩의 지역 이름). */
     val areaNames: Map<AreaId, app.signkorean.domain.common.LocalizedText> = emptyMap(),
+    /** 방금 저장을 해제한 카드. 화면은 "되돌리기"를 보인다 (QA-31). */
+    val undoable: CardId? = null,
 ) {
     val items: List<SavedItem>
         get() = all.filter { item ->
@@ -79,6 +81,9 @@ data class SavedUiState(
 sealed interface SavedAction {
     data object Refresh : SavedAction
     data class Unsave(val id: CardId) : SavedAction
+
+    /** 방금 해제한 저장을 되돌린다 (QA-31). */
+    data object UndoUnsave : SavedAction
     data class Play(val id: CardId) : SavedAction
     data class FilterGroup(val group: String?) : SavedAction
     data class FilterArea(val area: AreaId?) : SavedAction
@@ -176,6 +181,7 @@ class SavedViewModel(
             SavedAction.StartAll -> begin(null, replace = false)
             is SavedAction.StartFrom -> begin(action.id, replace = false)
             SavedAction.ConfirmReplace -> if (pending) begin(pendingFrom, replace = true)
+            SavedAction.UndoUnsave -> Unit
             SavedAction.KeepSession -> {
                 val resume = pending
                 pending = false
