@@ -47,6 +47,10 @@ data class StopRowUi(
     val legBefore: Int?,
     val hasLegBefore: Boolean,
     val signCount: Int,
+    /** 앞 구간에 고른 이동 수단(도보·대중교통·택시). 모르면 null (QA-14 후속). */
+    val legMode: app.signkorean.domain.route.TravelMode? = null,
+    /** 택시 구간의 공급자 예상 요금. */
+    val legTaxiFare: Int? = null,
 )
 
 data class DayPlanUiState(

@@ -358,6 +358,27 @@ class DayPlanViewModelTest {
         val vm = DayPlanViewModel(t.id, null, store, editor, content, labelled, { entitlement })
         assertEquals(listOf("Sample routes"), vm.state.value.routeAttributions)
     }
+
+    @Test
+    fun `QA-14 후속 구간마다 고른 이동 수단과 택시 예상 요금이 줄에 실린다`() = runTest {
+        val t = trip()
+        val mixed = object : DayLegs {
+            override suspend fun legs(trip: TripId, day: TripDay) = List(app.signkorean.domain.route.legCount(day)) { 600L }
+            override suspend fun times(trip: TripId, day: TripDay): app.signkorean.domain.route.LegTimes {
+                val n = app.signkorean.domain.route.legCount(day)
+                return app.signkorean.domain.route.LegTimes(
+                    legs(trip, day),
+                    modes = List(n) { if (it == 0) app.signkorean.domain.route.TravelMode.Transit else app.signkorean.domain.route.TravelMode.Car },
+                    taxiFares = List(n) { if (it == 0) null else 12_300 },
+                )
+            }
+        }
+        val vm = DayPlanViewModel(t.id, null, store, editor, content, mixed, { entitlement })
+        val legs = vm.state.value.rows.filter { it.hasLegBefore }
+        assertEquals(app.signkorean.domain.route.TravelMode.Transit, legs.first().legMode)
+        assertEquals(app.signkorean.domain.route.TravelMode.Car, legs.last().legMode)
+        assertEquals(12_300, legs.last().legTaxiFare)
+    }
 }
 
 /** 경로가 모두 계산되면 "다시 계산" 안내를 끈다 (T-16, AT14). 일부라도 모르면 그대로 둔다. */
