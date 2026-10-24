@@ -242,7 +242,7 @@ class HttpRouteProvider(private val client: ApiClient) : RouteProvider {
         val body = buildJsonObject {
             put("origin", point(request.origin))
             put("destination", point(request.destination))
-            put("mode", if (request.mode == TravelMode.Transit) "transit" else "walk")
+            put("mode", when (request.mode) { TravelMode.Walk -> "walk"; TravelMode.Transit -> "transit"; TravelMode.Car -> "car" })
         }.toString()
         return when (val r = client.post(listOf("v1", "routes"), body)) {
             // 형식이 계약과 다르면 연결 문제가 아니다. 다시 해도 같으므로 미지원으로 본다. 출처 표기가 없는 경로는 보이지 않는다.
@@ -256,6 +256,8 @@ class HttpRouteProvider(private val client: ApiClient) : RouteProvider {
                         path = o["path"]!!.jsonArray.map { p -> p.jsonArray.let { Coordinate(it[0].jsonPrimitive.doubleOrNull!!, it[1].jsonPrimitive.doubleOrNull!!) } },
                         attribution = attribution,
                         transit = if (request.mode == TravelMode.Transit) transit(o["transit"]!!.jsonObject) else null,
+                        // 택시 예상 요금은 공급자 값 그대로. 없으면 null.
+                        taxiFareWon = if (request.mode == TravelMode.Car) o["car"]?.jsonObject?.number("taxi_fare_won")?.let { Math.round(it).toInt() } else null,
                     ),
                 )
             }.getOrElse { RouteResult.Failed(RouteFailure.Unsupported) }
