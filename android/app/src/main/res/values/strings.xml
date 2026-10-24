@@ -142,7 +142,7 @@
     <!-- SC02 Explore -->
     <string name="explore_title">Find a sign. Find your Seoul.</string>
     <string name="explore_subtitle">Real streets. Useful Korean. A trip you can read.</string>
-    <string name="explore_search">Search areas or signs</string>
+    <string name="explore_search">Search areas, places or signs</string>
     <string name="explore_search_clear">Clear search</string>
     <string name="explore_settings">Settings</string>
     <string name="explore_resume_title">Pick up where you left off</string>
@@ -154,7 +154,7 @@
     <string name="ko_basics_name" translatable="false">기초 간판</string>
     <string name="basics_description">The signs you meet before you meet anyone: doors, restrooms, opening hours, stations.</string>
     <string name="explore_areas_section">Seoul by area</string>
-    <string name="explore_no_results">No areas or signs match \"%1$s\".</string>
+    <string name="explore_no_results">No areas, places or signs match \"%1$s\".</string>
     <string name="progress_known">%1$d/%2$d known</string>
     <plurals name="signs_count">
         <item quantity="one">%d sign</item>

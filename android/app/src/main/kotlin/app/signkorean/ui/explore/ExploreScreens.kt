@@ -150,7 +150,10 @@ fun ExploreContent(
             SectionHead(stringResource(R.string.explore_basics_section), stringResource(R.string.explore_basics_hint))
             BasicsCard(state, onOpenBasics)
         }
-        SectionHead(stringResource(R.string.explore_areas_section), null)
+        // 검색이 기초 간판에만 맞으면 빈 지역 제목을 남기지 않는다 (QA-27).
+        if (state.areas.isNotEmpty() || state.query.isBlank() || !state.basicsMatches) {
+            SectionHead(stringResource(R.string.explore_areas_section), null)
+        }
         if (state.areas.isEmpty() && state.query.isNotBlank() && !state.basicsMatches) {
             Text(stringResource(R.string.explore_no_results, state.query.trim()), color = t.muted, style = MaterialTheme.typography.bodyMedium)
         }

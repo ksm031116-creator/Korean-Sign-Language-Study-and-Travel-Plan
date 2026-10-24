@@ -125,7 +125,7 @@
 
     <string name="explore_title">看板を見つけて、ソウルを歩こう。</string>
     <string name="explore_subtitle">本物の街並みと、使える韓国語。読める旅に。</string>
-    <string name="explore_search">エリアや看板で検索</string>
+    <string name="explore_search">エリア・場所・看板で検索</string>
     <string name="explore_search_clear">検索をクリア</string>
     <string name="explore_settings">設定</string>
     <string name="explore_resume_title">前回の続きから</string>
@@ -136,7 +136,7 @@
     <string name="basics_name">街でよく見る基本の看板</string>
     <string name="basics_description">ドア、トイレ、営業時間、駅。誰かと話す前に出会う看板です。</string>
     <string name="explore_areas_section">エリアから探す</string>
-    <string name="explore_no_results">「%1$s」に合うエリアや看板はありません。</string>
+    <string name="explore_no_results">「%1$s」に合うエリア・場所・看板はありません。</string>
     <string name="progress_known">%1$d/%2$d 覚えた</string>
     <plurals name="signs_count">
         <item quantity="other">%d 枚</item>
