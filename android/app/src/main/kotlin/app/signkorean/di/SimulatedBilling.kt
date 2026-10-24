@@ -20,7 +20,7 @@ import java.util.UUID
  * `-PrealBilling=true` 로 만든 빌드에서만 쓴다 — 코드는 PlayBillingEntitlementGateway 에 그대로 있다.
  */
 val simulatedBillingModule: Module get() = module {
-    single { SimulatedBillingGateway(androidContext()) }
+    single { SimulatedBillingGateway(androidContext(), get()) }
     single<EntitlementGateway> { get<SimulatedBillingGateway>() }
 }
 
@@ -56,7 +56,11 @@ class SimulatedBillingGateway(
     override suspend fun queryPurchases(): StoreQuery = StoreQuery.Success(owned)
 
     // 스토어가 주는 문자열 자리. 실제 앱은 이 값을 Play 에서 받는다 (L10N-11).
-    override suspend fun localizedPrice(): String = "US$0.99"
+    // 모의 결제는 앱 언어의 통화로 보인다(SC21 현지 가격, QA-12). 엔화 금액은 US$0.99 의 근사 가격표 값이다.
+    override suspend fun localizedPrice(): String {
+        val language = locale?.let { app.signkorean.domain.locale.ResolveAppLanguage(it)(SUPPORTED) }
+        return PRICES[language?.value] ?: PRICES.getValue("en")
+    }
 
     override suspend fun purchase(): PurchaseResult {
         delay(800)
@@ -76,5 +80,10 @@ class SimulatedBillingGateway(
 
     private companion object {
         const val KEY = "owned"
+
+        val SUPPORTED = listOf(app.signkorean.domain.common.LocaleTag("en"), app.signkorean.domain.common.LocaleTag("ja"))
+
+        /** 언어별 모의 가격. 언어를 모르면 en(달러). */
+        val PRICES = mapOf("en" to "US$0.99", "ja" to "¥160")
     }
 }
