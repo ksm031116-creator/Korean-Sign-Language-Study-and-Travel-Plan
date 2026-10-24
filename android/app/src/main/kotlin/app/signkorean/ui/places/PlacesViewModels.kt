@@ -293,7 +293,11 @@ class PlaceDetailViewModel(
                 _state.update { it.copy(confirmReplace = false) }
                 practice(replace = true)
             }
-            PlaceDetailAction.KeepSession -> _state.update { it.copy(confirmReplace = false) }
+            PlaceDetailAction.KeepSession -> {
+                _state.update { it.copy(confirmReplace = false) }
+                // 진행 중인 세션을 이어서 연다 (QA-11).
+                viewModelScope.launch { _effects.send(PlaceDetailEffect.OpenLearn) }
+            }
             PlaceDetailAction.PlayAudio -> sounds.play(s.selected?.audio)
             // 첫 읽기가 끝나기 전의 화면 resume 은 건너뛴다(같은 읽기를 두 번 하지 않게, PLC-14).
             PlaceDetailAction.Refresh -> if (!s.loading) viewModelScope.launch { load() }

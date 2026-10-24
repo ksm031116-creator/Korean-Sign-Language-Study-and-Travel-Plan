@@ -132,7 +132,11 @@ class DayStudyViewModel(
             is DayStudyAction.SetMode -> if (action.mode == Mode.All || s.canReview) _state.update { it.copy(mode = action.mode, message = null) }
             DayStudyAction.Start -> begin(replace = false)
             DayStudyAction.ConfirmReplace -> begin(replace = true)
-            DayStudyAction.KeepSession -> _state.update { it.copy(confirmReplace = false) }
+            DayStudyAction.KeepSession -> {
+                _state.update { it.copy(confirmReplace = false) }
+                // 진행 중인 세션을 이어서 연다 (QA-11).
+                viewModelScope.launch { _effects.send(DayStudyEffect.OpenLearn) }
+            }
         }
     }
 

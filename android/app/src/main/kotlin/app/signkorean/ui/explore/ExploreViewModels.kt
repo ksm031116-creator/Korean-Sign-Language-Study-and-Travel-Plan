@@ -314,6 +314,8 @@ class CollectionViewModel(
             CollectionAction.KeepSession -> {
                 pending = null
                 _state.update { it.copy(confirmReplace = false) }
+                // "Keep session / 今の練習を続ける": 진행 중인 세션을 이어서 연다 (QA-11).
+                viewModelScope.launch { _effects.send(CollectionEffect.OpenLearn) }
             }
         }
     }

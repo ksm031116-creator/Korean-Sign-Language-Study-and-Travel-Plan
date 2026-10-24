@@ -117,8 +117,6 @@ class SavedViewModel(
     private var loadJob: Job? = null
     private var pendingFrom: CardId? = null
     private var pending = false
-    /** 묻는 중인 세션이 같은 Saved 세션이면, "이어 하기"가 그 세션을 연다. */
-    private var pendingResumable = false
 
     init {
         load()
@@ -179,10 +177,10 @@ class SavedViewModel(
             is SavedAction.StartFrom -> begin(action.id, replace = false)
             SavedAction.ConfirmReplace -> if (pending) begin(pendingFrom, replace = true)
             SavedAction.KeepSession -> {
-                val resume = pending && pendingResumable
+                val resume = pending
                 pending = false
                 _state.update { it.copy(confirmReplace = false) }
-                // 진행 중인 Saved 세션을 이어 한다. 다른 곳의 세션이면 대화상자만 닫는다.
+                // 진행 중인 세션을 이어 한다. 어디서 시작했든 학습 화면은 지금 세션을 보인다 (QA-11).
                 if (resume) viewModelScope.launch { _effects.send(SavedEffect.OpenLearn) }
             }
         }
@@ -207,7 +205,6 @@ class SavedViewModel(
                 is StartOutcome.Resumed, is StartOutcome.NeedsConfirmation -> {
                     pending = true
                     pendingFrom = from
-                    pendingResumable = outcome is StartOutcome.Resumed
                     _state.update { it.copy(busy = false, confirmReplace = true) }
                 }
                 StartOutcome.NoCards, StartOutcome.NothingToReview -> _state.update { it.copy(busy = false, message = UiText.Res(R.string.result_no_cards)) }
