@@ -85,6 +85,25 @@ class ExploreViewModelsTest {
     }
 
     @Test
+    fun `QA-08 악센트는 무시하고, 지역 태그와 그 지역 장소 이름으로도 찾는다`() = runTest {
+        val searchPack = ContentFixtures.pack(
+            cards = listOf(gukbap, restroom),
+            places = listOf(ContentFixtures.place("gwangjang", areaId = "myeongdong", name = "Gwangjang Market")),
+            areas = listOf(
+                ContentFixtures.area("myeongdong"),
+                ContentFixtures.area("seongsu").copy(name = ContentFixtures.en("Seongsu & Seoul Forest"), koName = "성수", tag = ContentFixtures.en("Cafés & parks")),
+            ),
+        )
+        val vm = ExploreViewModel(InMemoryContentRepository(searchPack), states, ResumeSession(sessions))
+        vm.onAction(ExploreAction.Search("cafe"))
+        assertEquals("cafe 로 Cafés 를 찾는다", listOf(AreaId("seongsu")), vm.state.value.areas.map { it.id })
+        vm.onAction(ExploreAction.Search("CAFÉ"))
+        assertEquals(listOf(AreaId("seongsu")), vm.state.value.areas.map { it.id })
+        vm.onAction(ExploreAction.Search("market"))
+        assertEquals("장소 이름(Gwangjang Market)으로 지역을 찾는다", listOf(AreaId("myeongdong")), vm.state.value.areas.map { it.id })
+    }
+
+    @Test
     fun `끝나지 않은 세션이 있으면 Resume 배너, 끝나면 사라진다`() = runTest {
         assertNull(explore().state.value.resume)
         val s = (start(SessionSource.Basics, Mode.All, listOf(restroom), false) as StartOutcome.Started).session
