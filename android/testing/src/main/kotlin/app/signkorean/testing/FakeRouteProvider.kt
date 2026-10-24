@@ -20,17 +20,23 @@ class FakeRouteProvider : RouteProvider {
     val requests = mutableListOf<RouteRequest>()
     @Volatile var failAll: RouteFailure? = null
     val failing = mutableSetOf<Pair<Coordinate, Coordinate>>()
+    /** 이 수단의 요청은 모두 길 없음으로 답한다. */
+    val failingModes = mutableSetOf<TravelMode>()
 
-    /** 이 가짜가 그 구간에 돌려주는 초. 좌표 차이로 정해지는 결정적 값이며 실제 시간이 아니다. 대중교통은 도보의 절반. */
+    /** 이 가짜가 그 구간에 돌려주는 초. 좌표 차이로 정해지는 결정적 값이며 실제 시간이 아니다. 대중교통은 도보의 절반, 택시는 1/4. */
     fun seconds(from: Coordinate, to: Coordinate, mode: TravelMode = TravelMode.Walk): Long {
         val walk = 60L + ((abs(from.lat - to.lat) + abs(from.lng - to.lng)) * 100_000).toLong()
-        return if (mode == TravelMode.Transit) walk / 2 else walk
+        return when (mode) {
+            TravelMode.Walk -> walk
+            TravelMode.Transit -> walk / 2
+            TravelMode.Car -> walk / 4
+        }
     }
 
     override suspend fun route(request: RouteRequest): RouteResult {
         requests += request
         failAll?.let { return RouteResult.Failed(it) }
-        if ((request.origin to request.destination) in failing) return RouteResult.Failed(RouteFailure.NoRoute)
+        if ((request.origin to request.destination) in failing || request.mode in failingModes) return RouteResult.Failed(RouteFailure.NoRoute)
         val s = seconds(request.origin, request.destination, request.mode)
         val transit = if (request.mode == TravelMode.Transit) {
             TransitSummary(
@@ -45,6 +51,6 @@ class FakeRouteProvider : RouteProvider {
         } else {
             null
         }
-        return RouteResult.Found(Route(distanceMeters = (s * 1.2).toInt(), durationSeconds = s, path = listOf(request.origin, request.destination), attribution = "Fake routes", transit = transit))
+        return RouteResult.Found(Route(distanceMeters = (s * 1.2).toInt(), durationSeconds = s, path = listOf(request.origin, request.destination), attribution = "Fake routes", transit = transit, taxiFareWon = if (request.mode == TravelMode.Car) 12_300 else null))
     }
 }

@@ -23,7 +23,9 @@ class DayRoutePlannerTest {
     private val a = ContentFixtures.place("a").copy(coordinate = Coordinate(37.570, 126.990))
     private val b = ContentFixtures.place("b").copy(coordinate = Coordinate(37.575, 126.985))
     private val c = ContentFixtures.place("c").copy(coordinate = Coordinate(37.580, 126.980))
-    private val pack = ContentFixtures.pack(places = listOf(a, b, c))
+    /** a 에서 걸어서 20분이 넘는 곳(가짜 도보 6,560초). */
+    private val far = ContentFixtures.place("far").copy(coordinate = Coordinate(37.600, 126.955))
+    private val pack = ContentFixtures.pack(places = listOf(a, b, c, far))
     private val provider = FakeRouteProvider()
     private val planner = DayRoutePlanner(provider, InMemoryContentRepository(pack))
     private val trip = TripId("t")
@@ -204,5 +206,47 @@ class DayRoutePlannerTest {
         planner.plan(trip, day("a", "b"), TravelMode.Transit)
         planner.legs(trip, day("a", "b"))
         assertEquals(listOf(TravelMode.Walk, TravelMode.Transit, TravelMode.Transit), provider.requests.map { it.mode })
+    }
+
+    // ---------- 일정 구간의 이동 수단 (QA-14 후속) ----------
+
+    @Test
+    fun `LEG-01 걸어서 20분 이하면 도보로 계산하고 대중교통은 묻지 않는다`() = runTest {
+        val t = planner.times(trip, day("a", "b"))
+        assertEquals(listOf<TravelMode?>(TravelMode.Walk), t.modes)
+        assertTrue(provider.requests.all { it.mode == TravelMode.Walk })
+    }
+
+    @Test
+    fun `LEG-02 걸어서 먼 구간은 더 빠른 대중교통 시간으로 일정을 계산한다`() = runTest {
+        val t = planner.times(trip, day("a", "far"))
+        assertEquals(listOf<TravelMode?>(TravelMode.Transit), t.modes)
+        assertEquals(listOf<Long?>(provider.seconds(a.coordinate, far.coordinate, TravelMode.Transit)), t.legs)
+    }
+
+    @Test
+    fun `LEG-03 대중교통 경로가 없고 걷기에 멀면 택시 시간과 예상 요금`() = runTest {
+        provider.failingModes += TravelMode.Transit
+        val t = planner.times(trip, day("a", "far"))
+        assertEquals(listOf<TravelMode?>(TravelMode.Car), t.modes)
+        assertEquals(listOf<Long?>(provider.seconds(a.coordinate, far.coordinate, TravelMode.Car)), t.legs)
+        assertEquals(listOf<Int?>(12_300), t.taxiFares)
+    }
+
+    @Test
+    fun `LEG-04 대중교통도 택시도 없으면 도보 시간을 그대로 쓴다(지어내지 않는다)`() = runTest {
+        provider.failingModes += TravelMode.Transit
+        provider.failingModes += TravelMode.Car
+        val t = planner.times(trip, day("a", "far"))
+        assertEquals(listOf<TravelMode?>(TravelMode.Walk), t.modes)
+        assertEquals(listOf<Long?>(provider.seconds(a.coordinate, far.coordinate)), t.legs)
+    }
+
+    @Test
+    fun `LEG-05 known 은 묻지 않고 같은 규칙으로 이미 아는 구간만`() = runTest {
+        planner.times(trip, day("a", "far"))
+        val asked = provider.requests.size
+        assertEquals(listOf<Long?>(provider.seconds(a.coordinate, far.coordinate, TravelMode.Transit)), planner.known(trip, day("a", "far")))
+        assertEquals(asked, provider.requests.size)
     }
 }

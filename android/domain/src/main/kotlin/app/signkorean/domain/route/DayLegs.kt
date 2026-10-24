@@ -17,7 +17,15 @@ fun interface DayLegs {
     suspend fun known(trip: TripId, day: TripDay): List<Long?> = List(legCount(day)) { null }
 }
 
-data class LegTimes(val legs: List<Long?>, val attributions: List<String> = emptyList())
+/**
+ * [modes] 는 구간마다 고른 이동 수단, [taxiFares] 는 택시 구간의 예상 요금(그 밖은 null). 길이는 [legs] 와 같다.
+ */
+data class LegTimes(
+    val legs: List<Long?>,
+    val attributions: List<String> = emptyList(),
+    val modes: List<TravelMode?> = legs.map { null },
+    val taxiFares: List<Int?> = legs.map { null },
+)
 
 /** 경로 공급자가 아직 없을 때. 모든 구간이 "모름"이라 그날은 Incomplete 로 보인다. */
 object UnknownLegs : DayLegs {
