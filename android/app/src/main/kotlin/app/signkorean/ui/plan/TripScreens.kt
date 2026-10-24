@@ -151,7 +151,7 @@ fun TripListContent(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Text(trip.title, style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(R.string.trip_dates, formats.date(trip.start), formats.date(trip.end)), style = MaterialTheme.typography.bodyMedium, color = t.muted)
+                Text(tripDates(trip.start, trip.end, formats), style = MaterialTheme.typography.bodyMedium, color = t.muted)
                 Text(pluralStringResource(R.plurals.places_count, trip.placeCount, trip.placeCount), style = MaterialTheme.typography.labelMedium, color = t.muted)
             }
         }
@@ -399,3 +399,8 @@ fun PlacePickerScreen(trip: TripId, date: LocalDate, onClose: () -> Unit, viewMo
         }
     }
 }
+
+/** 여행 기간. 하루짜리는 "Fri, Oct 23 – Fri, Oct 23" 대신 날짜 하나만 쓴다 (QA-26). */
+@Composable
+internal fun tripDates(start: java.time.LocalDate, end: java.time.LocalDate, formats: app.signkorean.ui.format.AppFormats): String =
+    if (start == end) formats.date(start) else stringResource(R.string.trip_dates, formats.date(start), formats.date(end))
