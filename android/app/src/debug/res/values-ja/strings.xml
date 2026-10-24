@@ -229,6 +229,8 @@
     <string name="photo_credit_kogl3">%1$s · 公共ヌリ 第3類型（改変禁止）</string>
     <string name="photo_credit_cc0">%1$s · CC0</string>
     <string name="photo_credit_ccby">%1$s · CC BY %2$s · %3$s</string>
+    <string name="photo_source_kto">韓国観光公社</string>
+    <string name="provider_kakao_map">カカオマップ</string>
     <string name="photo_none">写真はまだありません</string>
     <string name="photo_failed">写真を読み込めませんでした。</string>
 

@@ -44,8 +44,10 @@ class PlacesScreenTest {
 
     @Test
     fun `C-10 사진 출처 표기 - 공공누리 유형과 CC BY 의 저작자·버전`() {
-        assertEquals(UiText.Res(R.string.photo_credit_kogl3, listOf("한국관광공사")), PhotoCredits.of(type3))
-        assertEquals(UiText.Res(R.string.photo_credit_kogl1, listOf("한국관광공사")), PhotoCredits.of(type1))
+        // QA-23: 한국관광공사는 화면 언어 이름(Korea Tourism Organization / 韓国観光公社)으로 보인다.
+        val kto = UiText.Res(R.string.photo_source_kto)
+        assertEquals(UiText.Res(R.string.photo_credit_kogl3, listOf(kto)), PhotoCredits.of(type3))
+        assertEquals(UiText.Res(R.string.photo_credit_kogl1, listOf(kto)), PhotoCredits.of(type1))
         assertEquals(UiText.Res(R.string.photo_credit_ccby, listOf("Jane Doe", "4.0", "Wikimedia Commons")), PhotoCredits.of(ccBy))
     }
 

@@ -255,6 +255,9 @@
     <string name="photo_credit_kogl3">%1$s · KOGL Type 3 (no changes)</string>
     <string name="photo_credit_cc0">%1$s · CC0</string>
     <string name="photo_credit_ccby">%1$s · CC BY %2$s · %3$s</string>
+    <!-- 공급자·출처 이름의 화면 언어 표기 (QA-21·23). -->
+    <string name="photo_source_kto">Korea Tourism Organization</string>
+    <string name="provider_kakao_map">Kakao Map</string>
     <string name="photo_none">No photo yet</string>
     <string name="photo_failed">Couldn\'t load the photo.</string>
 
