@@ -257,13 +257,15 @@ private fun legDetail(route: app.signkorean.domain.route.Route, formats: app.sig
 @Composable
 private fun TransitDetail(transit: app.signkorean.domain.route.TransitSummary, totalSeconds: Long, formats: app.signkorean.ui.format.AppFormats) {
     val t = SignKoreanTheme.tokens
+    val language = app.signkorean.domain.common.LocaleTag(stringResource(R.string.format_locale))
     val transfers = if (transit.transfers == 0) stringResource(R.string.map_no_transfers) else pluralStringResource(R.plurals.map_transfers, transit.transfers, transit.transfers)
     val fare = transit.fareWon?.let { stringResource(R.string.map_fare, java.text.NumberFormat.getIntegerInstance().format(it)) }
     Text(listOfNotNull(transfers, fare).joinToString(" · "), style = MaterialTheme.typography.bodyMedium)
     transit.steps.forEach { step ->
         // 공급자가 시간을 주지 않은 단계는 시간 없이 쓴다(0분으로 지어내지 않는다).
         val time = step.seconds?.let { formats.duration(stepMinutes(it)) }
-        val lines = step.lines.joinToString(", ")
+        // 공급자는 노선 이름을 한국어로 준다("3호선", "8111(평일)"). 화면 언어 표기로 바꾼다 (QA-05).
+        val lines = step.lines.joinToString(", ") { app.signkorean.domain.route.TransitLineNames.localize(it, language) }
         Text(
             when (step.kind) {
                 app.signkorean.domain.route.TransitKind.Walk ->
