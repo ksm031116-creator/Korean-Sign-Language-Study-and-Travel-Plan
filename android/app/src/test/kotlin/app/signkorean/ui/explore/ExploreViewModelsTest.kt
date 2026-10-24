@@ -104,6 +104,13 @@ class ExploreViewModelsTest {
     }
 
     @Test
+    fun `QA-08 정규화는 라틴 악센트만 떼고 한글·일본어 탁점은 그대로 둔다`() {
+        assertEquals("cafe", SearchText.fold("Café"))
+        assertEquals("떡볶이", SearchText.fold("떡볶이"))
+        assertEquals("バス", SearchText.fold("バス"))
+    }
+
+    @Test
     fun `끝나지 않은 세션이 있으면 Resume 배너, 끝나면 사라진다`() = runTest {
         assertNull(explore().state.value.resume)
         val s = (start(SessionSource.Basics, Mode.All, listOf(restroom), false) as StartOutcome.Started).session

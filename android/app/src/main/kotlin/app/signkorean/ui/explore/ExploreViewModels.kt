@@ -128,13 +128,19 @@ class ExploreViewModel(
                 }
                 searchIndex = pack.areas.associate { area ->
                     val cards = SourceCards.of(pack, SessionSource.Area(area.id))
-                    area.id to buildString {
+                    area.id to SearchText.fold(buildString {
                         append(area.koName).append(' ')
                         area.name.locales.forEach { append(area.name[it]).append(' ') }
+                        // 지역 태그("Cafés & parks")와 그 지역 장소 이름("Gwangjang Market")으로도 찾는다 (QA-08).
+                        area.tag.locales.forEach { append(area.tag[it]).append(' ') }
+                        pack.places.filter { it.areaId == area.id }.forEach { p ->
+                            append(p.koName).append(' ')
+                            p.name.locales.forEach { append(p.name[it]).append(' ') }
+                        }
                         cards.forEach { c -> append(c.koText).append(' '); c.meaning.locales.forEach { append(c.meaning[it]).append(' ') } }
-                    }.lowercase()
+                    })
                 }
-                basicsIndex = basics.joinToString(" ") { c -> c.koText + " " + c.meaning.locales.joinToString(" ") { c.meaning[it].orEmpty() } }.lowercase()
+                basicsIndex = SearchText.fold(basics.joinToString(" ") { c -> c.koText + " " + c.meaning.locales.joinToString(" ") { c.meaning[it].orEmpty() } })
                 val session = resume()
                 _state.update {
                     it.copy(
@@ -162,12 +168,12 @@ class ExploreViewModel(
     )
 
     private fun basicsMatch(query: String): Boolean {
-        val q = query.trim().lowercase()
+        val q = SearchText.fold(query.trim())
         return q.isNotEmpty() && q in basicsIndex
     }
 
     private fun filter(query: String): List<AreaUi> {
-        val q = query.trim().lowercase()
+        val q = SearchText.fold(query.trim())
         if (q.isEmpty()) return all
         return all.filter { searchIndex[it.id]?.contains(q) == true }
     }
@@ -350,4 +356,19 @@ class CollectionViewModel(
             }
         }
     }
+}
+
+/**
+ * 검색 비교용 정규화. 소문자로 바꾸고 악센트를 뗀다 — "cafe" 가 "Café" 를 찾는다 (QA-08).
+ * 한글 음절은 분해한 뒤 다시 합치므로 그대로 남는다.
+ */
+internal object SearchText {
+    // 라틴 문자의 결합 악센트만 뗀다. 일본어 탁점(U+3099)은 남겨 "バ"와 "ハ"가 섞이지 않게 한다.
+    private val marks = Regex("[\u0300-\u036f]+")
+
+    fun fold(text: String): String =
+        java.text.Normalizer.normalize(
+            marks.replace(java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFD), ""),
+            java.text.Normalizer.Form.NFC,
+        ).lowercase()
 }
