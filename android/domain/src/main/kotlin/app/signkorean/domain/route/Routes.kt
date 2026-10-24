@@ -20,8 +20,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
-/** 이동 수단. 도보가 기본이다(FR14, M-01). 대중교통은 지도 화면(SC18)에서 고른다 — 일정 시각 계산은 늘 도보다. */
-enum class TravelMode { Walk, Transit }
+/** 이동 수단. 도보가 기본이다(FR14, M-01). 지도 화면(SC18)은 도보·대중교통을 고른다. 택시(Car)는 일정 계산의 대안이다. */
+enum class TravelMode { Walk, Transit, Car }
 
 enum class TransitKind { Walk, Bus, Subway }
 
@@ -44,6 +44,8 @@ data class Route(
     val attribution: String,
     /** 대중교통일 때만 있다. */
     val transit: TransitSummary? = null,
+    /** 택시(Car)일 때 공급자의 예상 요금. 주지 않으면 null(지어내지 않는다). */
+    val taxiFareWon: Int? = null,
 )
 
 enum class RouteFailure {

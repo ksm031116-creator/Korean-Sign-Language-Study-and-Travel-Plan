@@ -286,6 +286,19 @@ class HttpProvidersTest {
     }
 
     @Test
+    fun `CAR 택시 - mode car 로 보내고 택시 예상 요금을 읽는다, 없으면 null`() = runBlocking {
+        body = """{"distance_m":18315,"duration_s":2361,"path":[[37.57,126.99],[37.575,126.985]],"attribution":"Kakao Mobility","car":{"taxi_fare_won":22400}}"""
+        val r = HttpRouteProvider(client).route(RouteRequest(Coordinate(37.57, 126.99), Coordinate(37.575, 126.985), TravelMode.Car)) as RouteResult.Found
+        assertTrue(lastBody.contains("\"mode\":\"car\""))
+        assertEquals(2361L, r.route.durationSeconds)
+        assertEquals(22400, r.route.taxiFareWon)
+        assertEquals(null, r.route.transit)
+        body = """{"distance_m":1,"duration_s":60,"path":[],"attribution":"Kakao Mobility","car":{"taxi_fare_won":null}}"""
+        val noFare = HttpRouteProvider(client).route(RouteRequest(Coordinate(37.57, 126.99), Coordinate(37.575, 126.985), TravelMode.Car)) as RouteResult.Found
+        assertEquals(null, noFare.route.taxiFareWon)
+    }
+
+    @Test
     fun `TRN 대중교통 단계에 모르는 탈것이 오면 그 단계만 걷기로 두지 않고 응답 전체를 미지원으로`() = runBlocking {
         body = """{"distance_m":1,"duration_s":1,"path":[[37.57,126.99],[37.575,126.985]],"attribution":"Kakao Map","transit":{"transfers":0,"steps":[{"kind":"ferry","lines":[],"time_s":1,"distance_m":1}]}}"""
         assertEquals(RouteResult.Failed(RouteFailure.Unsupported), HttpRouteProvider(client).route(RouteRequest(Coordinate(37.57, 126.99), Coordinate(37.575, 126.985), TravelMode.Transit)))
