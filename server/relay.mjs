@@ -1,5 +1,5 @@
 // Sign Korean 중계 서버 (PRD §10.3). 공급자 비밀키는 이 서버에만 두고 앱에는 넣지 않는다(설계서 원칙 13).
-// 카카오맵 도보·대중교통 경로(POST /v1/routes)를 묻는다. 리뷰·평점은 공급자가 없어 UNSUPPORTED 다.
+// 카카오맵 도보·대중교통 경로와 카카오모빌리티 택시(자동차) 경로(POST /v1/routes)를 묻는다. 리뷰·평점은 공급자가 없어 UNSUPPORTED 다.
 // 대신 "카카오맵에서 리뷰 보기"용으로 이름이 같은 카카오 장소 페이지를 찾는다(POST /v1/places/kakao-page).
 // 실행: node server/relay.mjs  (키는 저장소 루트 .env 또는 server/.env 의 KAKAO_REST_API_KEY — git 에 올리지 않는다)
 import { createServer } from 'node:http';
@@ -9,6 +9,8 @@ import { dirname, join } from 'node:path';
 
 const KAKAO_WALK = 'https://dapi.kakao.com/v2/routing/walk';
 const KAKAO_TRANSIT = 'https://dapi.kakao.com/v2/routing/publictraffic';
+// 택시(자동차) 예상 — 카카오모빌리티 길찾기. 같은 REST 키, 무료 쿼터 안에서 쓴다.
+const KAKAO_CAR = 'https://apis-navi.kakaomobility.com/v1/directions';
 const KAKAO_KEYWORD = 'https://dapi.kakao.com/v2/local/search/keyword.json';
 // 앱의 장소 좌표는 근사치라 조금 넓게 찾는다. 같은 이름이 멀리 있으면 다른 장소다.
 const PAGE_RADIUS_M = 1000;
@@ -76,9 +78,10 @@ export function createHandler({ kakaoKey, fetch = globalThis.fetch, timeoutMs = 
     } catch {
       return error(400, 'INVALID_INPUT', false);
     }
-    if (!isCoord(req?.origin) || !isCoord(req?.destination) || (req.mode !== 'walk' && req.mode !== 'transit')) return error(400, 'INVALID_INPUT', false);
+    if (!isCoord(req?.origin) || !isCoord(req?.destination) || !['walk', 'transit', 'car'].includes(req.mode)) return error(400, 'INVALID_INPUT', false);
     if (!kakaoKey) return error(501, 'UNSUPPORTED', false);
 
+    if (req.mode === 'car') return carRoute(req);
     const transit = req.mode === 'transit';
     const url = new URL(transit ? KAKAO_TRANSIT : KAKAO_WALK);
     url.searchParams.set('start_x', String(req.origin.lng));
@@ -153,6 +156,43 @@ export function createHandler({ kakaoKey, fetch = globalThis.fetch, timeoutMs = 
     if (!Number.isFinite(props?.totalDistance) || !Number.isFinite(props?.totalTime)) throw new Upstream('walk');
     const steps = list(body.route.legs).flatMap((leg) => list(leg?.steps));
     return json(200, { distance_m: props.totalDistance, duration_s: props.totalTime, path: toPath(steps), attribution: 'Kakao Map' });
+  }
+
+  // 택시: 카카오모빌리티 자동차 길찾기. 좌표는 "경도,위도". result_code 0 만 경로다(그 밖은 길 없음·같은 지점 등).
+  async function carRoute(req) {
+    const url = new URL(KAKAO_CAR);
+    url.searchParams.set('origin', `${req.origin.lng},${req.origin.lat}`);
+    url.searchParams.set('destination', `${req.destination.lng},${req.destination.lat}`);
+    url.searchParams.set('priority', 'RECOMMEND');
+    const { body, fail } = await askKakao(url);
+    if (fail) return fail;
+    try {
+      if (!Array.isArray(body?.routes) || body.routes.length === 0) throw new Upstream('routes');
+      const route = body.routes[0];
+      if (route?.result_code !== 0) return Number.isFinite(route?.result_code) ? error(422, 'NO_DATA', false) : error(502, 'UPSTREAM_ERROR', true);
+      const sum = route.summary;
+      if (!Number.isFinite(sum?.distance) || !Number.isFinite(sum?.duration)) throw new Upstream('summary');
+      const path = [];
+      for (const road of list(route.sections).flatMap((sec) => list(sec?.roads))) {
+        const v = list(road?.vertexes);
+        for (let i = 0; i + 1 < v.length; i += 2) {
+          const [x, y] = [v[i], v[i + 1]];
+          if (!Number.isFinite(x) || !Number.isFinite(y)) throw new Upstream('vertex');
+          const last = path[path.length - 1];
+          if (!last || last[0] !== y || last[1] !== x) path.push([y, x]);
+        }
+      }
+      return json(200, {
+        distance_m: sum.distance,
+        duration_s: sum.duration,
+        path: path.length >= 2 ? path : [],
+        attribution: 'Kakao Mobility',
+        car: { taxi_fare_won: Number.isFinite(sum.fare?.taxi) ? sum.fare.taxi : null },
+      });
+    } catch (e) {
+      if (e instanceof Upstream || e instanceof TypeError) return error(502, 'UPSTREAM_ERROR', true);
+      throw e;
+    }
   }
 
   // 대중교통은 그릴 수 있는 경로 중 가장 빨리 도착하는 것을 고른다. 단계마다 탈것과 노선 이름, 공급자 초를 그대로 넘긴다.
