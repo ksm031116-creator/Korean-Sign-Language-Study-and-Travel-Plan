@@ -179,6 +179,7 @@
     <string name="saved_empty_body">カードの星をタップすると、ここに残ります。</string>
     <string name="saved_practice">保存した看板を練習</string>
     <string name="saved_practice_this">練習</string>
+    <string name="saved_removed">保存から外しました。</string>
     <string name="saved_unsave">外す</string>
     <string name="saved_unavailable">この看板は利用できなくなりました。</string>
     <string name="saved_clear_filters">絞り込みを解除</string>

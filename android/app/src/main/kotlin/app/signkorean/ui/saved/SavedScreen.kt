@@ -99,6 +99,13 @@ fun SavedContent(state: SavedUiState, onUpgrade: () -> Unit = {}, onOpenPlaces: 
             // 유료 기능은 숨기지 않고 자물쇠 + 기능명으로 보인다 (UX09). 누르면 SC21.
             LockBadge(stringResource(R.string.lock_unlimited_bookmarks), onClick = onUpgrade)
         }
+        // 방금 해제한 저장은 되돌릴 수 있다. 마지막 하나를 지워 목록이 비어도 보인다 (QA-31).
+        if (state.undoable != null) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.saved_removed), style = MaterialTheme.typography.bodyMedium, color = t.muted, modifier = Modifier.weight(1f))
+                QuietButton(stringResource(R.string.common_undo), onClick = { onAction(SavedAction.UndoUnsave) })
+            }
+        }
         if (state.all.isEmpty()) {
             EmptyState(title = stringResource(R.string.saved_empty_title), body = stringResource(R.string.saved_empty_body))
             return@Column

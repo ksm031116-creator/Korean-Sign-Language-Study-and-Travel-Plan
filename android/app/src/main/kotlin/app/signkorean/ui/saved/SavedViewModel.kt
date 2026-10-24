@@ -166,7 +166,7 @@ class SavedViewModel(
             is SavedAction.Unsave -> viewModelScope.launch {
                 when (setBookmark(action.id, saved = false)) {
                     BookmarkOutcome.Removed, BookmarkOutcome.Unchanged -> {
-                        _state.update { st -> st.copy(all = st.all.filterNot { it.id == action.id }, message = null) }
+                        _state.update { st -> st.copy(all = st.all.filterNot { it.id == action.id }, message = null, undoable = action.id) }
                         // 해제 전에 시작한 새로고침이 지운 줄을 되살리지 않게 다시 읽는다.
                         load()
                     }
@@ -181,7 +181,16 @@ class SavedViewModel(
             SavedAction.StartAll -> begin(null, replace = false)
             is SavedAction.StartFrom -> begin(action.id, replace = false)
             SavedAction.ConfirmReplace -> if (pending) begin(pendingFrom, replace = true)
-            SavedAction.UndoUnsave -> Unit
+            SavedAction.UndoUnsave -> s.undoable?.let { id ->
+                _state.update { it.copy(undoable = null) }
+                viewModelScope.launch {
+                    when (setBookmark(id, saved = true)) {
+                        BookmarkOutcome.Saved, BookmarkOutcome.Unchanged -> load()
+                        // 해제로 자리가 비었으므로 한도에 걸리지 않지만, 걸리면 지어내지 않고 실패로 알린다.
+                        else -> _state.update { it.copy(message = UiText.Res(R.string.common_save_failed)) }
+                    }
+                }
+            }
             SavedAction.KeepSession -> {
                 val resume = pending
                 pending = false

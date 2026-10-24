@@ -201,6 +201,7 @@
     <string name="saved_empty_body">Tap the star on a card to keep it here.</string>
     <string name="saved_practice">Practice saved signs</string>
     <string name="saved_practice_this">Practice</string>
+    <string name="saved_removed">Removed from saved.</string>
     <string name="saved_unsave">Remove</string>
     <string name="saved_unavailable">This sign is no longer available.</string>
     <string name="saved_clear_filters">Clear filters</string>
