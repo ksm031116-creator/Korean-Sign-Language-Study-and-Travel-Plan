@@ -41,6 +41,16 @@ class SimulatedBillingGatewayTest {
     }
 
     @Test
+    fun `QA-12 모의 가격은 앱 언어의 통화로 보인다 - 일본어는 엔, 그 밖은 달러`() = runTest {
+        val ja = app.signkorean.testing.FakeCurrentLocale(device = listOf("ko-KR"), selected = app.signkorean.domain.common.LocaleTag("ja"))
+        assertEquals("¥160", SimulatedBillingGateway(context, ja).localizedPrice())
+        val jaDevice = app.signkorean.testing.FakeCurrentLocale(device = listOf("ja-JP"))
+        assertEquals("¥160", SimulatedBillingGateway(context, jaDevice).localizedPrice())
+        val en = app.signkorean.testing.FakeCurrentLocale(device = listOf("ko-KR"), selected = app.signkorean.domain.common.LocaleTag("en"))
+        assertEquals("US$0.99", SimulatedBillingGateway(context, en).localizedPrice())
+    }
+
+    @Test
     fun `다시 잠그면 다시 켠 뒤에도 무료다`() = runTest {
         val first = SimulatedBillingGateway(context)
         first.purchase()

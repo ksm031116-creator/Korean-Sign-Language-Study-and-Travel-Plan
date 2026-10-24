@@ -28,7 +28,10 @@ val simulatedBillingModule: Module get() = module {
  * 모의 결제. 결제 버튼을 누르면 0.8초 뒤 구매 완료가 된다(실제 돈은 오가지 않는다).
  * 구매 기록은 기기에 저장해 앱을 껐다 켜도 남는다 — 메모리에만 두면 다시 켤 때 무료로 돌아갔다(BIL-01).
  */
-class SimulatedBillingGateway(context: android.content.Context) : EntitlementGateway {
+class SimulatedBillingGateway(
+    context: android.content.Context,
+    private val locale: app.signkorean.domain.locale.CurrentLocale? = null,
+) : EntitlementGateway {
     private val prefs = context.applicationContext.getSharedPreferences("simulated_billing", android.content.Context.MODE_PRIVATE)
 
     // 읽고-고치고-저장하기를 한 번에 하나씩. 결제와 확인이 겹쳐도 한쪽이 다른 쪽을 덮어 구매가 사라지지 않는다(리뷰 L11).
