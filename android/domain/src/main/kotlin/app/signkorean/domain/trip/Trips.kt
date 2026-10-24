@@ -172,10 +172,10 @@ class TripEditor(
         }
     }
 
-    /** [rawPlace] 는 화면이 넘긴 목적지 ID. 등록 장소(활성 지역)만 목적지다. 카드·지역 ID 는 거부한다(T-12). */
+    /** [rawPlace] 는 화면이 넘긴 목적지 ID. 등록 장소(활성 지역, 예시 제외)만 목적지다. 카드·지역 ID 는 거부한다(T-12, QA-07). */
     suspend fun addStop(id: TripId, date: LocalDate, rawPlace: String): TripResult = editDay(id, date) { _, day ->
         val pack = content.load()
-        val place = PlaceListing.visiblePlaces(pack).firstOrNull { it.id.value == rawPlace }?.id
+        val place = PlaceListing.destinations(pack).firstOrNull { it.id.value == rawPlace }?.id
             ?: return@editDay DayEdit.Reject(TripProblem.NotADestination)
         TripRules.checkAdd(day, place)?.let { return@editDay DayEdit.Reject(it) }
         DayEdit.Change(day.copy(stops = day.stops + TripStop(StopId(ids.next()), place)))
@@ -214,7 +214,7 @@ class TripEditor(
 
     /** 시작 시각은 분 단위로 저장한다(TRP-05). 출발지 장소도 등록 장소만이다(TRP-L3). */
     suspend fun setStart(id: TripId, date: LocalDate, time: LocalTime, origin: Origin?): TripResult = editDay(id, date) { _, day ->
-        if (origin is Origin.AtPlace && PlaceListing.visiblePlaces(content.load()).none { it.id == origin.place }) {
+        if (origin is Origin.AtPlace && PlaceListing.destinations(content.load()).none { it.id == origin.place }) {
             return@editDay DayEdit.Reject(TripProblem.NotADestination)
         }
         DayEdit.Change(day.copy(startTime = time.truncatedTo(ChronoUnit.MINUTES), origin = origin))

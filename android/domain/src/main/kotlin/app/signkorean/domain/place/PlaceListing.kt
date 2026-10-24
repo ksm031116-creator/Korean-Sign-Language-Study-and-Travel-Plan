@@ -25,7 +25,7 @@ object PlaceListing {
      * 여행 일정·출발지·경로의 목적지가 될 수 있는 장소. 예시 장소(isExample)는 실제 가게가 아니고 좌표도 근처
      * 임의 지점이라 빠진다 (QA-07).
      */
-    fun destinations(pack: ContentPack): List<Place> = visiblePlaces(pack)
+    fun destinations(pack: ContentPack): List<Place> = visiblePlaces(pack).filterNot { it.isExample }
 
     /** 간판을 볼 수 있는 장소 수. Learn 의 아래 방향·Saved 의 "n places" 가 쓴다. */
     fun count(pack: ContentPack, card: SignCard): Int = CardPlaceLinker.placesFor(card, visiblePlaces(pack)).size

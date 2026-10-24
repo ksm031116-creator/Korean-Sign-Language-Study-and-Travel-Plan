@@ -75,7 +75,7 @@ class OriginPickerViewModel(
     init {
         viewModelScope.launch {
             try {
-                all = PlaceListing.visiblePlaces(content.load())
+                all = PlaceListing.destinations(content.load())
                 _state.update { it.copy(places = filter(it.query)) }
             } catch (e: CancellationException) {
                 throw e

@@ -108,7 +108,7 @@ class TripListViewModel(
         _state.update { it.copy(busy = true, message = null) }
         // 장소부터 읽는다. 못 읽으면 빈 샘플 여행을 남기지 않고 안내한다(PLN-M2).
         val places = try {
-            PlaceListing.visiblePlaces(content.load()).take(3)
+            PlaceListing.destinations(content.load()).take(3)
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
@@ -397,7 +397,7 @@ class PlacePickerViewModel(
 
     init {
         viewModelScope.launch {
-            places = runCatching { PlaceListing.visiblePlaces(content.load()) }.getOrDefault(emptyList())
+            places = runCatching { PlaceListing.destinations(content.load()) }.getOrDefault(emptyList())
             added = runCatching { store.get(tripId)?.day(date)?.stops?.map { it.place }?.toSet() }.getOrNull().orEmpty()
             _state.update { it.copy(loading = false) }
             filter()

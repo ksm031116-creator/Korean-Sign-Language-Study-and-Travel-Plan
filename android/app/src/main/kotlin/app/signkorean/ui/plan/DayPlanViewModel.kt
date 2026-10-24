@@ -341,4 +341,4 @@ class DayPlanViewModel(
 
 /** SC17 의 출발지 후보: 그날 일정에 없는 등록 장소. 현재 위치·추천 출발점은 SC19. */
 internal fun originCandidates(pack: ContentPack, day: TripDay): List<Place> =
-    PlaceListing.visiblePlaces(pack).filter { p -> day.stops.none { it.place == p.id } }
+    PlaceListing.destinations(pack).filter { p -> day.stops.none { it.place == p.id } }

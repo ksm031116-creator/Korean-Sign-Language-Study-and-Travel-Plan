@@ -203,7 +203,7 @@ private fun PlaceCard(place: Place, areaColor: String, summary: PlaceSummary?, s
         // 카드마다 같은 "Reviews" 라 어느 장소인지 함께 읽힌다(RVW-17).
         val reviewsLabel = stringResource(R.string.reviews_for, place.name.text())
         QuietButton(stringResource(R.string.reviews_title), onClick = { onOpenReviews(place.id) }, modifier = Modifier.semantics { contentDescription = reviewsLabel })
-        PaidActions(paid, onUpgrade = { onAction(PlacesAction.Upgrade(it)) }, onAdd = { onAddToPlan(place.id) }, onRoute = { onRoute(place.id) }, placeName = place.name.text())
+        if (place.isExample) ExampleNoRoute() else PaidActions(paid, onUpgrade = { onAction(PlacesAction.Upgrade(it)) }, onAdd = { onAddToPlan(place.id) }, onRoute = { onRoute(place.id) }, placeName = place.name.text())
     }
 }
 
@@ -220,6 +220,12 @@ private fun PlaceTitle(place: Place) {
             StatusBadge(stringResource(R.string.collection_example), StatusTone.Neutral, Modifier.testTag(PlacesTags.example(place.id)))
         }
     }
+}
+
+/** 예시 장소는 실제 가게가 아니라 경로·일정의 목적지가 될 수 없다 (QA-07). 버튼 대신 이유를 보인다. */
+@Composable
+private fun ExampleNoRoute() {
+    Text(stringResource(R.string.place_example_no_route), style = MaterialTheme.typography.bodySmall, color = SignKoreanTheme.tokens.muted)
 }
 
 /**
@@ -332,7 +338,7 @@ fun PlaceDetailContent(
         if (where.isNotEmpty()) Text(where, style = MaterialTheme.typography.labelLarge, color = t.primary)
         Text(place.address.text(), style = MaterialTheme.typography.bodyMedium, color = t.muted)
         SecondaryButton(stringResource(R.string.reviews_title), onClick = onOpenReviews)
-        PaidActions(state.paid, onUpgrade = { onAction(PlaceDetailAction.Upgrade(it)) }, onAdd = onAddToPlan, onRoute = onRoute, placeName = place.name.text())
+        if (place.isExample) ExampleNoRoute() else PaidActions(state.paid, onUpgrade = { onAction(PlaceDetailAction.Upgrade(it)) }, onAdd = onAddToPlan, onRoute = onRoute, placeName = place.name.text())
 
         if (state.signs.isNotEmpty()) {
             Text(stringResource(R.string.place_signs), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
