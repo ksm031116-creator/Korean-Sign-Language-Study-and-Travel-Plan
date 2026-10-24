@@ -150,7 +150,7 @@ fun TripListContent(
                     .clickable(role = Role.Button) { onOpenTrip(trip.id) }.padding(16.dp).testTag(TripTags.trip(trip.id)),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Text(trip.title, style = MaterialTheme.typography.titleMedium)
+                Text(tripTitle(trip.title), style = MaterialTheme.typography.titleMedium)
                 Text(tripDates(trip.start, trip.end, formats), style = MaterialTheme.typography.bodyMedium, color = t.muted)
                 Text(pluralStringResource(R.plurals.places_count, trip.placeCount, trip.placeCount), style = MaterialTheme.typography.labelMedium, color = t.muted)
             }
@@ -326,7 +326,7 @@ fun AddToPlanSheet(place: PlaceId, onDismiss: () -> Unit, onCreateTrip: () -> Un
                 Text(stringResource(R.string.add_choose_trip), style = MaterialTheme.typography.labelLarge)
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     state.trips.forEach { trip ->
-                        AppChip(trip.title, selected = trip.id == state.selectedTrip, onClick = { viewModel.onAction(AddToPlanAction.SelectTrip(trip.id)) })
+                        AppChip(tripTitle(trip.title), selected = trip.id == state.selectedTrip, onClick = { viewModel.onAction(AddToPlanAction.SelectTrip(trip.id)) })
                     }
                 }
                 state.trip?.let { trip ->

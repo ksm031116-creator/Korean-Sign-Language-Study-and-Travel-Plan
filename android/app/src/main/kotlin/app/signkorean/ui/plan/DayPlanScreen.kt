@@ -159,7 +159,7 @@ fun DayPlanContent(
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text(trip.title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                    Text(tripTitle(trip.title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
                     Text(tripDates(trip.start, trip.end, formats), style = MaterialTheme.typography.bodyMedium, color = t.muted)
                 }
                 if (!state.readOnly) QuietButton(stringResource(R.string.day_edit_trip), onClick = { onAction(DayPlanAction.EditTrip) }, enabled = !state.busy)

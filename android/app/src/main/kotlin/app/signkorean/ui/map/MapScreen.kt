@@ -124,7 +124,7 @@ fun MapContent(
         val calculating = stringResource(if (transit) R.string.map_calculating_transit else R.string.map_calculating)
         Text(stringResource(if (transit) R.string.map_title_transit else R.string.map_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
         val subtitle = when {
-            state.tripTitle != null && state.date != null -> state.tripTitle + " · " + formats.date(state.date)
+            state.tripTitle != null && state.date != null -> app.signkorean.ui.plan.tripTitle(state.tripTitle) + " · " + formats.date(state.date)
             state.points.lastOrNull()?.place != null ->
                 stringResource(if (transit) R.string.map_route_to_transit else R.string.map_route_to, state.points.last().name())
             else -> null
