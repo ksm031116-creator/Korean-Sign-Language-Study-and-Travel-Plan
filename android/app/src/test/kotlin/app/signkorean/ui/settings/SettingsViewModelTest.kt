@@ -163,6 +163,14 @@ class SettingsViewModelTest {
     }
 
     @Test
+    fun `QA-13 결과 안내는 화면이 거두면 사라진다`() = runTest {
+        val vm = vm()
+        vm.onAction(SettingsAction.ResetCoach)
+        vm.onAction(SettingsAction.DismissMessage)
+        assertEquals(null, vm.state.value.message)
+    }
+
+    @Test
     fun `다시 잠그기는 디버그 모의 결제에만 있다`() = runTest {
         assertNull(vm().state.value.relockLabel)
         val relock = object : DebugRelock {

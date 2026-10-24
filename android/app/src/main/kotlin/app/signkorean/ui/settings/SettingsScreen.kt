@@ -2,6 +2,7 @@ package app.signkorean.ui.settings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -18,7 +19,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -37,6 +40,7 @@ import app.signkorean.ui.designsystem.SecondaryButton
 import app.signkorean.ui.designsystem.SignKoreanTheme
 import app.signkorean.ui.text.asString
 import org.koin.androidx.compose.koinViewModel
+import kotlinx.coroutines.delay
 import java.util.Locale
 
 /** SC10 설정 (Phase 20 D1). */
@@ -67,20 +71,13 @@ fun SettingsContent(state: SettingsUiState, onAction: (SettingsAction) -> Unit, 
         )
         null -> Unit
     }
+    Box(Modifier.fillMaxSize()) {
     Column(
         Modifier.fillMaxSize().background(t.paper).verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back)) }
         Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
-        state.message?.let {
-            Text(
-                it.asString(),
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.fillMaxWidth().background(t.accentSoft, RoundedCornerShape(12.dp)).padding(12.dp)
-                    .semantics { liveRegion = LiveRegionMode.Polite },
-            )
-        }
 
         if (state.languages.size > 1) {
             Section(stringResource(R.string.settings_language)) {
@@ -120,11 +117,29 @@ fun SettingsContent(state: SettingsUiState, onAction: (SettingsAction) -> Unit, 
             Info(stringResource(R.string.settings_audio_title), stringResource(R.string.settings_audio_body))
             Info(stringResource(R.string.settings_privacy_title), stringResource(R.string.settings_privacy_body))
             Info(stringResource(R.string.settings_photos_title), stringResource(R.string.settings_photos_body))
-            // 일본 법적 표기 자리(Q-04). 일본어 사용자에게만 보인다(L10N-14). 내용은 Q-04 확정 뒤에 채운다.
-            if (state.current?.value == "ja") Info(stringResource(R.string.settings_legal_jp), stringResource(R.string.settings_legal_jp_body))
+            // 일본 법적 표기(L10N-14)는 스토어 출시 때만 필요하다. 출시하지 않기로 해(결정 20) "공개 전에 게재" 자리표시를
+            // 보이지 않는다 (QA-15). 문구 리소스는 출시 결정 때를 위해 남긴다.
         }
     }
+    // 결과 안내는 화면 아래에 겹쳐 띄운다. 맨 위에 끼워 넣으면 아래로 스크롤한 사용자에게 보이지 않고 내용이 밀려
+    // 다음 탭이 엉뚱한 버튼에 눌린다 (QA-13).
+    state.message?.let {
+        Text(
+            it.asString(),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.align(Alignment.BottomCenter).padding(16.dp).fillMaxWidth()
+                .background(t.accentSoft, RoundedCornerShape(12.dp)).padding(12.dp)
+                .semantics { liveRegion = LiveRegionMode.Polite },
+        )
+        LaunchedEffect(it) {
+            delay(MESSAGE_MILLIS)
+            onAction(SettingsAction.DismissMessage)
+        }
+    }
+    }
 }
+
+private const val MESSAGE_MILLIS = 4_000L
 
 @Composable
 private fun Section(title: String, content: @Composable () -> Unit) {

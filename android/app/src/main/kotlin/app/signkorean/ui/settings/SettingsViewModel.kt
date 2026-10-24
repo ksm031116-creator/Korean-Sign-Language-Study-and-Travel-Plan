@@ -48,6 +48,9 @@ sealed interface SettingsAction {
     data object ResetCoach : SettingsAction
     data object Relock : SettingsAction
     data object Refresh : SettingsAction
+
+    /** 결과 안내를 몇 초 보인 뒤 거둔다 (QA-13). */
+    data object DismissMessage : SettingsAction
 }
 
 /**
@@ -99,6 +102,7 @@ class SettingsViewModel(
         val s = _state.value
         when (action) {
             SettingsAction.Refresh -> refreshEntitlement()
+            SettingsAction.DismissMessage -> _state.update { it.copy(message = null) }
             SettingsAction.AskResetLearning -> if (!s.busy) _state.update { it.copy(confirm = SettingsConfirm.ResetLearning, message = null) }
             SettingsAction.AskClearBookmarks -> if (!s.busy) _state.update { it.copy(confirm = SettingsConfirm.ClearBookmarks, message = null) }
             SettingsAction.Cancel -> _state.update { it.copy(confirm = null) }
