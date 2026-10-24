@@ -193,6 +193,8 @@ class HttpReviewProvider(private val client: ApiClient) : ReviewProvider {
 class HttpPlaceSummaryProvider(private val client: ApiClient) : PlaceSummaryProvider {
     override suspend fun summaries(card: CardId, language: LocaleTag): PlaceSummaryResult {
         val result = client.get(listOf("v1", "cards", card.value, "places"), language)
+        // 공급자가 없는 서버(UNSUPPORTED)·쓸 수 없는 주소는 다시 시도해도 같다. 일시 오류와 나눈다 (QA-06).
+        if (result is ApiResult.Misconfigured || (result is ApiResult.ServerError && result.code == "UNSUPPORTED")) return PlaceSummaryResult.Unsupported
         if (result !is ApiResult.Ok) return PlaceSummaryResult.Unavailable
         return runCatching {
             PlaceSummaryResult.Loaded(

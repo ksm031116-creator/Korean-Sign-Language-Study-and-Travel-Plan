@@ -154,7 +154,8 @@ class PlacesViewModel(
         _state.update {
             it.copy(summary = when (result) {
                 is PlaceSummaryResult.Loaded -> SummaryState.Loaded(result.byPlace)
-                PlaceSummaryResult.Unavailable, PlaceSummaryResult.Unsupported -> SummaryState.Unavailable
+                PlaceSummaryResult.Unavailable -> SummaryState.Unavailable
+                PlaceSummaryResult.Unsupported -> SummaryState.Unsupported
             })
         }
     }
