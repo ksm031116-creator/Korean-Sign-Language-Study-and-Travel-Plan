@@ -266,6 +266,7 @@
         <item quantity="one">%d review</item>
         <item quantity="other">%d reviews</item>
     </plurals>
+    <string name="place_example_no_route">Example places have no route and can\'t be added to a plan.</string>
     <string name="place_example_notice">This is an example of this kind of place, not a specific shop.</string>
     <string name="place_signs">Signs you can see here</string>
     <string name="place_practice">Practise these signs</string>

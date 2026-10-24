@@ -6,6 +6,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.performClick
 import app.signkorean.R
 import app.signkorean.domain.content.CardKind
@@ -134,6 +135,21 @@ class PlacesScreenTest {
         rule.setContent { SignKoreanTheme { PlaceDetailContent(state, {}, {}) } }
         rule.onNodeWithText("This is an example of this kind of place, not a specific shop.").assertIsDisplayed()
         rule.onNodeWithText("Practise these signs").assertExists()
-        rule.onNodeWithContentDescription("Locked. Add to plan. Opens the upgrade page.").assertExists()
+    }
+
+    @Test
+    fun `QA-07 예시 장소에는 경로·일정 추가 버튼 대신 안내를 보인다 (유료여도)`() {
+        val state = PlaceDetailUiState(loading = false, place = example, area = ContentFixtures.area(), signs = listOf(gukbap), selectedId = gukbap.id, paid = true)
+        rule.setContent { SignKoreanTheme { PlaceDetailContent(state, {}, {}) } }
+        rule.onNodeWithText("Walking route").assertDoesNotExist()
+        rule.onNodeWithText("Add to plan").assertDoesNotExist()
+        rule.onNodeWithText("Example places have no route and can't be added to a plan.").assertExists()
+    }
+
+    @Test
+    fun `QA-07 장소 목록에서도 예시 장소 카드에는 경로·일정 버튼이 없다`() {
+        rule.setContent { SignKoreanTheme { PlacesContent(placesState(paid = true), {}, {}) } }
+        rule.onAllNodesWithText("Walking route").assertCountEquals(1)
+        rule.onAllNodesWithText("Add to plan").assertCountEquals(1)
     }
 }

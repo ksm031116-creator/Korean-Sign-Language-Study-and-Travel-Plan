@@ -25,7 +25,7 @@ class TripEditorTest {
     private val clock = FixedClock(Instant.parse("2026-10-21T09:00:00Z"))
     private val pack = ContentFixtures.pack(
         cards = listOf(ContentFixtures.card("t-market-1", "국밥", CardKind.PlaceSign("market")), ContentFixtures.basic("b01")),
-        places = (1..12).map { ContentFixtures.place("p$it", areaId = "myeongdong") },
+        places = (1..12).map { ContentFixtures.place("p$it", areaId = "myeongdong") } + ContentFixtures.place("ex-ph", areaId = "myeongdong", isExample = true),
     )
     private val store = FakeTripStore()
     private var entitlement = Entitlement.Paid
@@ -107,6 +107,13 @@ class TripEditorTest {
         assertEquals(TripResult.Rejected(TripProblem.NotADestination), editor.addStop(t.id, d1, "b01"))
         assertEquals(TripResult.Rejected(TripProblem.NotADestination), editor.addStop(t.id, d1, "myeongdong"))
         assertEquals(TripResult.Rejected(TripProblem.NotADestination), editor.addStop(t.id, d1, "nope"))
+    }
+
+    @Test
+    fun `QA-07 예시 장소는 실제 가게가 아니라 일정에도 출발지에도 넣지 않는다`() = runTest {
+        val t = trip(1)
+        assertEquals(TripResult.Rejected(TripProblem.NotADestination), editor.addStop(t.id, d1, "ex-ph"))
+        assertEquals(TripResult.Rejected(TripProblem.NotADestination), editor.setStart(t.id, d1, LocalTime.of(9, 0), Origin.AtPlace(PlaceId("ex-ph"))))
     }
 
     @Test
