@@ -41,9 +41,13 @@ data class DayStudyUiState(
     /** 읽지 못했다. "카드 없음"과 다르다 — 다시 시도할 수 있다(STY-M2). */
     val loadFailed: Boolean = false,
     val message: UiText? = null,
+    /** 그날 장소 수. 0 이면 "간판 없음"이 아니라 "장소를 추가하라"로 안내한다 (QA-29). */
+    val stopCount: Int = 0,
 ) {
     /** 그날 장소에 카드가 없다(T-15). */
     val noCards: Boolean get() = !loading && !loadFailed && cardCount == 0
+    /** 그날 장소가 없다 (QA-29). */
+    val noStops: Boolean get() = false
     val canReview: Boolean get() = learningCount > 0
 }
 

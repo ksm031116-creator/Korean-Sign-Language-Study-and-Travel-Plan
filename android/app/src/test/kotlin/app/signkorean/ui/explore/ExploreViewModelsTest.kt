@@ -113,12 +113,21 @@ class ExploreViewModelsTest {
     @Test
     fun `끝나지 않은 세션이 있으면 Resume 배너, 끝나면 사라진다`() = runTest {
         assertNull(explore().state.value.resume)
-        val s = (start(SessionSource.Basics, Mode.All, listOf(restroom), false) as StartOutcome.Started).session
+        val s = (start(SessionSource.Basics, Mode.All, listOf(restroom, exit), false) as StartOutcome.Started).session
+        val judge = JudgeCard(sessions, states, tx, FixedClock(now))
+        judge(s.id, s.decisionSeq, Verdict.Know)
         val vm = explore()
         assertEquals(SessionSource.Basics, vm.state.value.resume?.source)
-        JudgeCard(sessions, states, tx, FixedClock(now))(s.id, s.decisionSeq, Verdict.Know)
+        assertEquals(1, vm.state.value.resume?.decisions)
+        judge(s.id, s.decisionSeq + 1, Verdict.Know)
         vm.onAction(ExploreAction.Refresh)
         assertNull(vm.state.value.resume)
+    }
+
+    @Test
+    fun `QA-28 하나도 판정하지 않은 세션은 이어 하기 배너를 띄우지 않는다`() = runTest {
+        start(SessionSource.Basics, Mode.All, listOf(restroom, exit), false)
+        assertNull(explore().state.value.resume)
     }
 
     @Test

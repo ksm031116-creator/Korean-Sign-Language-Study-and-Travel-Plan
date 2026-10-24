@@ -110,6 +110,13 @@ class DayStudyViewModelTest {
     }
 
     @Test
+    fun `QA-29 장소가 하나도 없는 날은 간판이 없다가 아니라 장소를 추가하라고 안내한다`() = runTest {
+        val vm = vm(trip())
+        assertTrue(vm.state.value.noStops)
+        assertFalse("장소가 없는 것과 장소에 간판이 없는 것은 다르다", vm.state.value.noCards)
+    }
+
+    @Test
     fun `T-15 그날 장소에 카드가 없으면 No study cards, 세션을 만들지 않는다`() = runTest {
         val t = trip("palace")
         val vm = vm(t)
