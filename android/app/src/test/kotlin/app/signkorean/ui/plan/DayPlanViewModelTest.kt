@@ -361,7 +361,7 @@ class DayPlanViewModelTest {
 
     @Test
     fun `QA-14 후속 구간마다 고른 이동 수단과 택시 예상 요금이 줄에 실린다`() = runTest {
-        val t = trip()
+        val t = trip(days = 1, places = listOf("p1", "p2", "p3"))
         val mixed = object : DayLegs {
             override suspend fun legs(trip: TripId, day: TripDay) = List(app.signkorean.domain.route.legCount(day)) { 600L }
             override suspend fun times(trip: TripId, day: TripDay): app.signkorean.domain.route.LegTimes {

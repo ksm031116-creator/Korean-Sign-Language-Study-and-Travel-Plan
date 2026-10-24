@@ -259,6 +259,7 @@
     <!-- 공급자·출처 이름의 화면 언어 표기 (QA-21·23). -->
     <string name="photo_source_kto">Korea Tourism Organization</string>
     <string name="provider_kakao_map">Kakao Map</string>
+    <string name="provider_kakao_mobility">Kakao Mobility</string>
     <string name="photo_none">No photo yet</string>
     <string name="photo_failed">Couldn\'t load the photo.</string>
 
@@ -375,14 +376,17 @@
     <string name="start_suggest_places">Registered places</string>
     <string name="day_stay">%1$s stay</string>
     <string name="day_leg">%1$s walk</string>
+    <string name="day_leg_transit">%1$s by transit</string>
+    <string name="day_leg_taxi">%1$s by taxi · about ₩%2$s</string>
+    <string name="day_leg_taxi_nofare">%1$s by taxi</string>
     <string name="day_long_walk">Long walk. Open Map to see the transit time.</string>
-    <string name="day_leg_unknown">Walking time not calculated</string>
+    <string name="day_leg_unknown">Travel time not calculated</string>
     <string name="day_summary">Travel %1$s · Stay %2$s · Ends %3$s</string>
     <string name="day_summary_incomplete">Stay %1$s · End time unknown</string>
-    <string name="day_incomplete">Some walking times are missing, so arrival times after them and the day\'s end aren\'t shown.</string>
+    <string name="day_incomplete">Some travel times are missing, so arrival times after them and the day\'s end aren\'t shown.</string>
     <string name="day_next_day">This day runs past midnight. Think about removing a place or shortening a stay.</string>
-    <string name="day_rounding">Each walk is rounded up to the minute, so the parts can add up to more than the total.</string>
-    <string name="day_recalc">This day changed. Walking routes will be updated when you\'re online.</string>
+    <string name="day_rounding">Each leg is rounded up to the minute, so the parts can add up to more than the total.</string>
+    <string name="day_recalc">This day changed. Travel times will be updated when you\'re online.</string>
     <string name="day_empty">No places on this day yet.</string>
     <string name="day_edit_trip">Trip details</string>
     <string name="day_readonly">On the free plan this trip is read-only. Nothing has been deleted.</string>
@@ -488,8 +492,8 @@
     <string name="settings_legal_jp">Notation based on the Act on Specified Commercial Transactions</string>
     <string name="settings_legal_jp_body">This notice will be published before the Japanese release.</string>
     <string name="map_calculating">Calculating the walking route…</string>
-    <string name="day_routing">Updating walking times…</string>
-    <string name="day_route_source">Walking times: %1$s</string>
+    <string name="day_routing">Updating travel times…</string>
+    <string name="day_route_source">Travel times: %1$s</string>
     <string name="map_title_transit">Transit route</string>
     <string name="map_mode_walk">Walk</string>
     <string name="map_mode_transit">Transit</string>

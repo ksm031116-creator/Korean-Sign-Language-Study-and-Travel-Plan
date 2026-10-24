@@ -15,6 +15,9 @@ fun interface DayLegs {
 
     /** 공급자에 묻지 않고 이미 아는 구간만. 경로를 기다리기 전에 화면을 먼저 그릴 때 쓴다(NFR02). */
     suspend fun known(trip: TripId, day: TripDay): List<Long?> = List(legCount(day)) { null }
+
+    /** [known] 과 같고, 아는 구간의 이동 수단·택시 요금도 함께. */
+    suspend fun knownTimes(trip: TripId, day: TripDay): LegTimes = LegTimes(known(trip, day))
 }
 
 /**

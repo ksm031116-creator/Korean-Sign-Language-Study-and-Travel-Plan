@@ -144,16 +144,19 @@ class DayRoutePlanner(
         )
     }
 
-    override suspend fun known(trip: TripId, day: TripDay): List<Long?> {
+    override suspend fun known(trip: TripId, day: TripDay): List<Long?> = knownTimes(trip, day).legs
+
+    override suspend fun knownTimes(trip: TripId, day: TripDay): LegTimes {
         val points = endpoints(day)
-        return lock.withLock {
+        val chosen = lock.withLock {
             points.zipWithNext { from, to ->
                 if (from == null || to == null) return@zipWithNext null
                 // 도보를 아직 모르면 비워 둔다. 도보가 가까운지 모르고 대중교통·택시를 쓰지 않는다.
                 val walk = cache[RouteRequest(from, to)] ?: return@zipWithNext null
-                LegModeRule.pick(walk, { cache[RouteRequest(from, to, TravelMode.Transit)] }, { cache[RouteRequest(from, to, TravelMode.Car)] })?.second?.durationSeconds
+                LegModeRule.pick(walk, { cache[RouteRequest(from, to, TravelMode.Transit)] }, { cache[RouteRequest(from, to, TravelMode.Car)] })
             }
         }
+        return LegTimes(chosen.map { it?.second?.durationSeconds }, modes = chosen.map { it?.first }, taxiFares = chosen.map { it?.second?.taxiFareWon })
     }
 
     /** 필요한 수단만 차례로 묻는다. 가까운 도보 구간은 대중교통·택시를 묻지 않는다(쿼터, NFR08). */

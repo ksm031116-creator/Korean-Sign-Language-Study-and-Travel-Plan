@@ -232,6 +232,7 @@
     <string name="photo_credit_ccby">%1$s · CC BY %2$s · %3$s</string>
     <string name="photo_source_kto">韓国観光公社</string>
     <string name="provider_kakao_map">カカオマップ</string>
+    <string name="provider_kakao_mobility">カカオモビリティ</string>
     <string name="photo_none">写真はまだありません</string>
     <string name="photo_failed">写真を読み込めませんでした。</string>
 
@@ -339,14 +340,17 @@
     <string name="start_suggest_places">登録された場所</string>
     <string name="day_stay">滞在 %1$s</string>
     <string name="day_leg">徒歩 %1$s</string>
+    <string name="day_leg_transit">公共交通 %1$s</string>
+    <string name="day_leg_taxi">タクシー %1$s・約 ₩%2$s</string>
+    <string name="day_leg_taxi_nofare">タクシー %1$s</string>
     <string name="day_long_walk">徒歩では遠い区間です。地図で公共交通の所要時間を確認できます。</string>
-    <string name="day_leg_unknown">徒歩時間は未計算です</string>
+    <string name="day_leg_unknown">移動時間は未計算です</string>
     <string name="day_summary">移動 %1$s・滞在 %2$s・終了 %3$s</string>
     <string name="day_summary_incomplete">滞在 %1$s・終了時刻は不明</string>
-    <string name="day_incomplete">徒歩時間がわからない区間があるため、その先の到着時刻と一日の終わりは表示していません。</string>
+    <string name="day_incomplete">移動時間がわからない区間があるため、その先の到着時刻と一日の終わりは表示していません。</string>
     <string name="day_next_day">この日は深夜 0 時を過ぎます。場所を減らすか、滞在を短くすることを検討してください。</string>
-    <string name="day_rounding">区間ごとの徒歩時間は分単位で切り上げるため、合計より多くなることがあります。</string>
-    <string name="day_recalc">この日の予定が変わりました。オンラインになると徒歩ルートを更新します。</string>
+    <string name="day_rounding">区間ごとの移動時間は分単位で切り上げるため、合計より多くなることがあります。</string>
+    <string name="day_recalc">この日の予定が変わりました。オンラインになると移動時間を更新します。</string>
     <string name="day_empty">この日にはまだ場所がありません。</string>
     <string name="day_edit_trip">旅行の詳細</string>
     <string name="day_readonly">無料プランでは、この旅行は表示のみです。削除はされていません。</string>
@@ -446,8 +450,8 @@
     <string name="settings_legal_jp">特定商取引法に基づく表記</string>
     <string name="settings_legal_jp_body">日本語版の公開前に掲載します。</string>
     <string name="map_calculating">徒歩ルートを計算しています…</string>
-    <string name="day_routing">徒歩時間を更新しています…</string>
-    <string name="day_route_source">徒歩時間: %1$s</string>
+    <string name="day_routing">移動時間を更新しています…</string>
+    <string name="day_route_source">移動時間: %1$s</string>
     <string name="map_title_transit">公共交通ルート</string>
     <string name="map_mode_walk">徒歩</string>
     <string name="map_mode_transit">公共交通</string>

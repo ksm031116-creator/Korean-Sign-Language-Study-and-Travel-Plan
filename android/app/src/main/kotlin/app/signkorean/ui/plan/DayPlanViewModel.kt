@@ -185,14 +185,16 @@ class DayPlanViewModel(
         routeJob?.cancel()
         val date = _state.value.date?.takeIf { d -> trip.days.any { it.date == d } } ?: trip.start
         val day = trip.day(date)
-        val known = safeLegs(day) { legs.known(trip.id, day) }
+        var knownTimes: app.signkorean.domain.route.LegTimes? = null
+        val known = safeLegs(day) { legs.knownTimes(trip.id, day).also { knownTimes = it }.legs }
         if (gen != generation) return
         val ask = !readOnly && legCount(day) > 0
-        render(p, trip, date, day, known, readOnly, routing = ask, attributions = emptyList())
+        render(p, trip, date, day, known, readOnly, routing = ask, attributions = emptyList(), modes = knownTimes?.modes.orEmpty(), fares = knownTimes?.taxiFares.orEmpty())
         if (!ask) return
         routeJob = viewModelScope.launch {
             var attributions = emptyList<String>()
-            val full = safeLegs(day) { legs.times(trip.id, day).also { attributions = it.attributions }.legs }
+            var times: app.signkorean.domain.route.LegTimes? = null
+            val full = safeLegs(day) { legs.times(trip.id, day).also { attributions = it.attributions; times = it }.legs }
             if (gen != generation) return@launch
             var shown = day
             // 모든 구간을 공급자가 계산했으면 "다시 계산" 표시를 끈다. 그 사이 일정이 바뀌었으면(revision 다름) 끄지 않는다(T-07·16).
@@ -200,7 +202,7 @@ class DayPlanViewModel(
                 shown = day.copy(needsRecalculation = false)
             }
             if (gen != generation) return@launch
-            render(p, trip, date, shown, full, readOnly, routing = false, attributions = attributions)
+            render(p, trip, date, shown, full, readOnly, routing = false, attributions = attributions, modes = times?.modes.orEmpty(), fares = times?.taxiFares.orEmpty())
         }
     }
 
@@ -214,6 +216,7 @@ class DayPlanViewModel(
 
     private fun render(
         p: ContentPack, trip: Trip, date: LocalDate, day: TripDay, legSeconds: List<Long?>, readOnly: Boolean, routing: Boolean, attributions: List<String>,
+        modes: List<app.signkorean.domain.route.TravelMode?> = emptyList(), fares: List<Int?> = emptyList(),
     ) {
         val places = p.places.associateBy { it.id }
         val schedule = ScheduleCalculator.calculate(day.startTime, day.origin != null, day.stops.map { it.stayMinutes }, legSeconds)
@@ -226,6 +229,8 @@ class DayPlanViewModel(
                 legBefore = schedule.legMinutes.getOrNull(legIndex),
                 hasLegBefore = legIndex >= 0,
                 signCount = places[stop.place]?.let { PlaceListing.signsAt(p, it).size } ?: 0,
+                legMode = modes.getOrNull(legIndex),
+                legTaxiFare = fares.getOrNull(legIndex),
             )
         }
         _state.update {

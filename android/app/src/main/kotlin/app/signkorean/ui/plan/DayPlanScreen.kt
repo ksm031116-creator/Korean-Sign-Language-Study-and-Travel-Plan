@@ -253,13 +253,13 @@ private fun StopRow(index: Int, row: StopRowUi, count: Int, readOnly: Boolean, b
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (row.hasLegBefore) {
             Text(
-                row.legBefore?.let { stringResource(R.string.day_leg, formats.duration(it)) } ?: stringResource(R.string.day_leg_unknown),
+                row.legBefore?.let { legText(it, row.legMode, row.legTaxiFare, formats) } ?: stringResource(R.string.day_leg_unknown),
                 style = MaterialTheme.typography.labelMedium,
                 color = t.muted,
                 modifier = Modifier.padding(start = 12.dp),
             )
             // 걷기엔 먼 구간이면 대중교통을 권한다. 일정은 도보 기준이라 지도에서 대중교통 시간을 볼 수 있게 알린다 (QA-14).
-            if (row.legBefore?.let(app.signkorean.domain.trip.TripRules::isLongWalk) == true) {
+            if (row.legMode.let { it == null || it == app.signkorean.domain.route.TravelMode.Walk } && row.legBefore?.let(app.signkorean.domain.trip.TripRules::isLongWalk) == true) {
                 Text(stringResource(R.string.day_long_walk), style = MaterialTheme.typography.labelMedium, color = t.accentInk, modifier = Modifier.padding(start = 12.dp))
             }
         }
@@ -428,3 +428,16 @@ internal fun decodePicked(saved: String): Pair<Origin, String>? = runCatching {
         else -> null
     }
 }.getOrNull()
+
+/** 구간 한 줄: 고른 이동 수단과 시간. 택시는 공급자 예상 요금을 함께 (QA-14 후속). */
+@Composable
+private fun legText(minutes: Int, mode: app.signkorean.domain.route.TravelMode?, taxiFare: Int?, formats: app.signkorean.ui.format.AppFormats): String {
+    val time = formats.duration(minutes)
+    return when (mode) {
+        app.signkorean.domain.route.TravelMode.Transit -> stringResource(R.string.day_leg_transit, time)
+        app.signkorean.domain.route.TravelMode.Car ->
+            taxiFare?.let { stringResource(R.string.day_leg_taxi, time, java.text.NumberFormat.getIntegerInstance().format(it)) }
+                ?: stringResource(R.string.day_leg_taxi_nofare, time)
+        app.signkorean.domain.route.TravelMode.Walk, null -> stringResource(R.string.day_leg, time)
+    }
+}

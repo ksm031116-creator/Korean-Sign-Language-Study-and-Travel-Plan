@@ -297,5 +297,6 @@ private fun roundUpMinutes(seconds: Long): Int = ((seconds + 59) / 60).toInt()
 @Composable
 internal fun providerName(raw: String): String = when (raw) {
     "Kakao Map", "카카오맵" -> stringResource(R.string.provider_kakao_map)
+    "Kakao Mobility", "카카오모빌리티" -> stringResource(R.string.provider_kakao_mobility)
     else -> raw
 }
