@@ -258,6 +258,10 @@ private fun StopRow(index: Int, row: StopRowUi, count: Int, readOnly: Boolean, b
                 color = t.muted,
                 modifier = Modifier.padding(start = 12.dp),
             )
+            // 걷기엔 먼 구간이면 대중교통을 권한다. 일정은 도보 기준이라 지도에서 대중교통 시간을 볼 수 있게 알린다 (QA-14).
+            if (row.legBefore?.let(app.signkorean.domain.trip.TripRules::isLongWalk) == true) {
+                Text(stringResource(R.string.day_long_walk), style = MaterialTheme.typography.labelMedium, color = t.accentInk, modifier = Modifier.padding(start = 12.dp))
+            }
         }
         Row(
             Modifier.fillMaxWidth().background(t.surface, RoundedCornerShape(14.dp))

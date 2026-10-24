@@ -339,6 +339,7 @@
     <string name="start_suggest_places">登録された場所</string>
     <string name="day_stay">滞在 %1$s</string>
     <string name="day_leg">徒歩 %1$s</string>
+    <string name="day_long_walk">徒歩では遠い区間です。地図で公共交通の所要時間を確認できます。</string>
     <string name="day_leg_unknown">徒歩時間は未計算です</string>
     <string name="day_summary">移動 %1$s・滞在 %2$s・終了 %3$s</string>
     <string name="day_summary_incomplete">滞在 %1$s・終了時刻は不明</string>

@@ -100,7 +100,7 @@ object TripRules {
     /** 이보다 긴 도보 구간은 대중교통을 권한다 (QA-14: 남산타워 → 롯데월드타워 도보 3시간 45분). */
     const val LONG_WALK_MINUTES = 40
 
-    fun isLongWalk(minutes: Int): Boolean = false
+    fun isLongWalk(minutes: Int): Boolean = minutes > LONG_WALK_MINUTES
 
     fun dayCount(start: LocalDate, end: LocalDate): Long = ChronoUnit.DAYS.between(start, end) + 1
 

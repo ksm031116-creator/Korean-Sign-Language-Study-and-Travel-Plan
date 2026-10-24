@@ -375,6 +375,7 @@
     <string name="start_suggest_places">Registered places</string>
     <string name="day_stay">%1$s stay</string>
     <string name="day_leg">%1$s walk</string>
+    <string name="day_long_walk">Long walk. Open Map to see the transit time.</string>
     <string name="day_leg_unknown">Walking time not calculated</string>
     <string name="day_summary">Travel %1$s · Stay %2$s · Ends %3$s</string>
     <string name="day_summary_incomplete">Stay %1$s · End time unknown</string>
