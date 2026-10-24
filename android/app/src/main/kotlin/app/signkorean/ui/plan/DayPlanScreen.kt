@@ -352,7 +352,8 @@ private fun StopSheet(row: StopRowUi, state: DayPlanUiState, onAction: (DayPlanA
 @Composable
 private fun StartSheet(state: DayPlanUiState, onAction: (DayPlanAction) -> Unit) {
     val day = state.day ?: return
-    val picker = rememberTimePickerState(initialHour = day.startTime.hour, initialMinute = day.startTime.minute)
+    // 앱의 시각 표기는 모두 24시간제다(UX05). 선택기도 맞춘다 (QA-10).
+    val picker = rememberTimePickerState(initialHour = day.startTime.hour, initialMinute = day.startTime.minute, is24Hour = true)
     // 고른 것: NONE, CURRENT, PICKED(SC19 에서 찾은 것), 또는 등록 장소 id.
     var choice by rememberSaveable { mutableStateOf(if (day.origin == null) NONE else CURRENT) }
     // SC19 에서 고른 출발지. 회전해도 남도록 문자열로 저장한다.
