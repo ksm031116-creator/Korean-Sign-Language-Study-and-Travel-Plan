@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
@@ -244,7 +245,9 @@ fun UndoBar(message: String, onUndo: () -> Unit, modifier: Modifier = Modifier) 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppBottomSheet(title: String, onDismiss: () -> Unit, content: @Composable () -> Unit) {
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = SignKoreanTheme.tokens.surface) {
+    // 반만 펼친 상태로 열리면 아래쪽 버튼·오류 문구가 내비게이션 바와 키보드에 가려진다 (QA-04). 처음부터 다 펼친다.
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState, containerColor = SignKoreanTheme.tokens.surface) {
         // 내용이 길거나 키보드가 올라와도 마지막 버튼까지 닿게 한다.
         Column(
             Modifier.verticalScroll(rememberScrollState()).imePadding().padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
