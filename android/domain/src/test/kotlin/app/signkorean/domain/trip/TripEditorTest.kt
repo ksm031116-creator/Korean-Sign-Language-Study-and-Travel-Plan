@@ -110,6 +110,13 @@ class TripEditorTest {
     }
 
     @Test
+    fun `QA-14 도보 40분을 넘는 구간은 긴 도보로 본다`() {
+        assertEquals(false, TripRules.isLongWalk(40))
+        assertEquals(true, TripRules.isLongWalk(41))
+        assertEquals(true, TripRules.isLongWalk(225))
+    }
+
+    @Test
     fun `QA-07 예시 장소는 실제 가게가 아니라 일정에도 출발지에도 넣지 않는다`() = runTest {
         val t = trip(1)
         assertEquals(TripResult.Rejected(TripProblem.NotADestination), editor.addStop(t.id, d1, "ex-ph"))
