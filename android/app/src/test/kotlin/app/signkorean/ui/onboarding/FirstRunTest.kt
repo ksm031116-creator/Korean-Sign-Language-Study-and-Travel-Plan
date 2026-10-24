@@ -71,4 +71,19 @@ class FirstRunTest {
         assertEquals(en, locale.selected())
         assertEquals(en, v.state.value.current)
     }
+
+    @Test
+    fun `QA-03 기기 언어가 지원 외 언어(한국어)면 첫 실행에서 정한 언어를 앱 언어로 저장한다`() = runTest {
+        val locale = FakeCurrentLocale(listOf("ko-KR"))
+        val v = vm(drafts = true, locale = locale)
+        assertEquals(en, v.state.value.current)
+        assertEquals("시스템 날짜·시간 선택기도 같은 언어를 쓰게 저장한다", en, locale.selected())
+    }
+
+    @Test
+    fun `QA-03 기기 언어가 지원 언어면 저장하지 않는다(기기 언어를 계속 따른다)`() = runTest {
+        val locale = FakeCurrentLocale(listOf("ja-JP"))
+        vm(drafts = true, locale = locale)
+        assertEquals(null, locale.selected())
+    }
 }
