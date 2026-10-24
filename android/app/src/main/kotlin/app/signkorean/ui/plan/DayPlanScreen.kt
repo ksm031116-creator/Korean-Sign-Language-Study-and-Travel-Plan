@@ -236,7 +236,7 @@ fun DayPlanContent(
                     if (s.nextDay) Text(stringResource(R.string.day_next_day), style = MaterialTheme.typography.bodySmall, color = t.danger)
                     if (s.roundingDiffers) Text(stringResource(R.string.day_rounding), style = MaterialTheme.typography.bodySmall, color = t.muted)
                     // 구간 시간의 출처. 디버그 표본이면 "Sample" 이라고 적혀 있다(DPH-M5).
-                    if (state.routeAttributions.isNotEmpty()) Text(stringResource(R.string.day_route_source, state.routeAttributions.joinToString(", ")), style = MaterialTheme.typography.bodySmall, color = t.muted)
+                    if (state.routeAttributions.isNotEmpty()) Text(stringResource(R.string.day_route_source, state.routeAttributions.map { app.signkorean.ui.map.providerName(it) }.joinToString(", ")), style = MaterialTheme.typography.bodySmall, color = t.muted)
                 }
             }
         }

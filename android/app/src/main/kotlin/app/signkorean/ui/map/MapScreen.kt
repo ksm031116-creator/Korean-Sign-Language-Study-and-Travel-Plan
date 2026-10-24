@@ -165,7 +165,7 @@ fun MapContent(
         Text(stringResource(R.string.map_schematic), style = MaterialTheme.typography.labelMedium, color = t.muted)
         // 경로 공급자 출처 표기 (구현 계획 Phase 19 D2).
         if (state.attributions.isNotEmpty()) {
-            Text(stringResource(R.string.map_attribution, state.attributions.joinToString(", ")), style = MaterialTheme.typography.labelMedium, color = t.muted)
+            Text(stringResource(R.string.map_attribution, state.attributions.map { providerName(it) }.joinToString(", ")), style = MaterialTheme.typography.labelMedium, color = t.muted)
         }
         if (state.needsOrigin) {
             Text(stringResource(if (transit) R.string.map_needs_origin_transit else R.string.map_needs_origin), style = MaterialTheme.typography.bodyMedium)
@@ -292,3 +292,10 @@ private fun stepMinutes(seconds: Long): Int = ((seconds + 30) / 60).toInt().coer
 
 /** 공급자 초를 분으로 올림한다. 일정(SC13)과 같은 규칙이다. */
 private fun roundUpMinutes(seconds: Long): Int = ((seconds + 59) / 60).toInt()
+
+/** 공급자가 주는 이름을 화면 언어 표기로 (QA-21). 모르는 이름은 그대로 둔다. */
+@Composable
+internal fun providerName(raw: String): String = when (raw) {
+    "Kakao Map", "카카오맵" -> stringResource(R.string.provider_kakao_map)
+    else -> raw
+}

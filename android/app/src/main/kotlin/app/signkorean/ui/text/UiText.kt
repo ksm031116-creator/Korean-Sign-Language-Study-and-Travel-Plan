@@ -19,6 +19,7 @@ sealed interface UiText {
 
 @Composable
 fun UiText.asString(): String = when (this) {
-    is UiText.Res -> stringResource(id, *args.toTypedArray())
+    // 인자에 문구(UiText)가 들어 있으면 그것도 지금 언어로 만든다(출처 이름 등, QA-23).
+    is UiText.Res -> stringResource(id, *args.map { if (it is UiText) it.asString() else it }.toTypedArray())
     is UiText.Plural -> pluralStringResource(id, count, *(listOf<Any>(count) + formatArgs).toTypedArray())
 }

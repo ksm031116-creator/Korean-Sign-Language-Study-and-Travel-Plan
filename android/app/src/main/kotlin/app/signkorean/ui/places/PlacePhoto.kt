@@ -50,11 +50,16 @@ object PhotoTags {
 /** 사진 출처 표기 (C-10). 라이선스마다 요구하는 표시가 다르다. CC BY 는 저작자와 버전이 반드시 들어간다. */
 object PhotoCredits {
     fun of(photo: PlacePhoto): UiText = when (val l = photo.license) {
-        PhotoLicense.KoglType1 -> UiText.Res(R.string.photo_credit_kogl1, listOf(photo.source))
-        PhotoLicense.KoglType3 -> UiText.Res(R.string.photo_credit_kogl3, listOf(photo.source))
-        PhotoLicense.Cc0 -> UiText.Res(R.string.photo_credit_cc0, listOf(photo.source))
-        is PhotoLicense.CcBy -> UiText.Res(R.string.photo_credit_ccby, listOf(l.author, l.version, photo.source))
+        PhotoLicense.KoglType1 -> UiText.Res(R.string.photo_credit_kogl1, listOf(source(photo.source)))
+        PhotoLicense.KoglType3 -> UiText.Res(R.string.photo_credit_kogl3, listOf(source(photo.source)))
+        PhotoLicense.Cc0 -> UiText.Res(R.string.photo_credit_cc0, listOf(source(photo.source)))
+        is PhotoLicense.CcBy -> UiText.Res(R.string.photo_credit_ccby, listOf(l.author, l.version, source(photo.source)))
     }
+
+    /** 콘텐츠 팩의 출처 이름. 한국어 기관명은 화면 언어 이름으로 바꾼다 (QA-23). 나머지(Wikimedia Commons 등)는 그대로. */
+    private fun source(name: String): Any = if (name == KTO) UiText.Res(R.string.photo_source_kto) else name
+
+    private const val KTO = "한국관광공사"
 }
 
 /** 콘텐츠 팩의 사진 주소 → 이미지 로더 주소. asset:// 은 팩의 약속이고 로더는 file:///android_asset/ 을 읽는다. */

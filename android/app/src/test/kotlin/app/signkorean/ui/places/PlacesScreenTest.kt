@@ -69,14 +69,14 @@ class PlacesScreenTest {
     fun `U-11 제3유형은 자르지 않고 원본 비율, 출처를 보인다`() {
         rule.setContent { SignKoreanTheme { PlacePhotoView(type3, fallbackColor = "#2f6f5e") } }
         rule.onNodeWithTag(PhotoTags.UNCROPPED).assertExists()
-        rule.onNodeWithText("한국관광공사 · KOGL Type 3 (no changes)").assertIsDisplayed()
+        rule.onNodeWithText("Korea Tourism Organization · KOGL Type 3 (no changes)").assertIsDisplayed()
     }
 
     @Test
     fun `제1유형은 틀에 맞춰 잘라도 되고 출처를 보인다`() {
         rule.setContent { SignKoreanTheme { PlacePhotoView(type1, fallbackColor = "#2f6f5e") } }
         rule.onNodeWithTag(PhotoTags.CROPPED).assertExists()
-        rule.onNodeWithText("한국관광공사 · KOGL Type 1").assertIsDisplayed()
+        rule.onNodeWithText("Korea Tourism Organization · KOGL Type 1").assertIsDisplayed()
     }
 
     @Test
