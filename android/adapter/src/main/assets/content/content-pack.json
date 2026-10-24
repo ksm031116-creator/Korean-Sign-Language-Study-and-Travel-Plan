@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "version": "ba9ae99d8584",
+ "version": "01cbbfbed242",
  "locales": {
   "en": "reviewed",
   "ja": "draft"
@@ -474,7 +474,7 @@
    "kind": "place",
    "group": "museum",
    "koText": "보관함",
-   "romanization": "bogwamham",
+   "romanization": "bogwanham",
    "reading": {
     "ja": "ポグァナム"
    },
@@ -1018,7 +1018,7 @@
     "ja": "展望台"
    },
    "note": {
-    "en": "The reason you queued for the lift.",
+    "en": "The reason you lined up for the elevator.",
     "ja": "日本語の「展望台」と同じ字。エレベーターの行列に並んでまで来た目的地です。"
    },
    "pictogram": null,
@@ -3148,7 +3148,7 @@
     "ja": "チュチャジャン"
    },
    "meaning": {
-    "en": "Car park",
+    "en": "Parking lot",
     "ja": "駐車場"
    },
    "note": {

@@ -46,7 +46,7 @@ window.DATA = {
     {id:'museum',label:'Museum & gallery',koLabel:'박물관·미술관',color:'#4a5b8c',signs:[
       ['박물관','bangmulgwan','Museum','관 at the end means a public hall or building.'],
       ['전시','jeonsi','Exhibition','기획 전시 is a special exhibition.'],
-      ['보관함','bogwamham','Lockers','Leave your bag before going in.']
+      ['보관함','bogwanham','Lockers','Leave your bag before going in.']
     ]},
     {id:'market',label:'Traditional market',koLabel:'전통시장',color:'#b8554a',signs:[
       ['국밥','gukbap','Rice and soup','A cheap, filling market meal. The word is on dozens of stalls.'],
@@ -80,7 +80,7 @@ window.DATA = {
       ['포토존','potojon','Photo spot','A Konglish loanword — marks the spot with the best view.']
     ]},
     {id:'tower',label:'Observation tower',koLabel:'전망대',color:'#2f7f94',signs:[
-      ['전망대','jeonmangdae','Observation deck','The reason you queued for the lift.'],
+      ['전망대','jeonmangdae','Observation deck','The reason you lined up for the elevator.'],
       ['기념품','ginyeompum','Souvenirs','기념 means commemoration.']
     ]},
     {id:'station',label:'Station & terminal',koLabel:'역·터미널',color:'#1f6f78',signs:[
@@ -274,7 +274,7 @@ window.DATA = {
     ['transit','종점','jongjeom','Last stop','Everyone gets off here.'],
     ['transit','방면','bangmyeon','Bound for','시청 방면 means toward City Hall. Pick the platform by it.'],
     ['transit','횡단보도','hoengdan bodo','Pedestrian crossing','Painted stripes on the road.'],
-    ['transit','주차장','juchajang','Car park','장 at the end means place.'],
+    ['transit','주차장','juchajang','Parking lot','장 at the end means place.'],
     ['transit','공항','gonghang','Airport','On airport railroad and bus signs.'],
     ['transit','하차','hacha','Get off','Bus card readers at the back door say 하차. Tap again when you get off.'],
     ['service','무료','muryo','Free of charge','무 means without. 무료 입장 is free entry.'],
