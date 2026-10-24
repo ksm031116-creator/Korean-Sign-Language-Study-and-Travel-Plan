@@ -23,6 +23,7 @@
     <string name="format_distance_m">%1$d m</string>
     <string name="format_distance_km">%1$s km</string>
 
+    <string name="list_separator">・</string>
     <string name="tab_explore">探す</string>
     <string name="tab_saved">保存</string>
     <string name="tab_plan">旅の計画</string>
@@ -72,7 +73,7 @@
     <string name="learn_dont_know">知らない</string>
     <string name="learn_places">場所</string>
     <string name="learn_close">練習を閉じる</string>
-    <string name="learn_progress">判定 %1$d/%2$d</string>
+    <string name="learn_progress">%1$d/%2$d 枚</string>
     <string name="learn_tap_hint">カードをタップすると意味が見られます</string>
     <string name="learn_tap_back">もう一度タップすると看板に戻ります</string>
     <string name="learn_try_again">もう一度</string>
@@ -96,7 +97,7 @@
     <string name="coach_down">下へ：この看板がある場所</string>
     <string name="coach_tap">カードをタップ：意味を見る</string>
     <string name="coach_note">カードの下のボタンでも同じことができます。上へのスワイプは何もしません。</string>
-    <string name="coach_done">わかった</string>
+    <string name="coach_done">わかりました</string>
 
     <string name="result_title_complete">おつかれさまでした</string>
     <string name="result_title_ended">ここまでの結果</string>
@@ -105,7 +106,7 @@
     <string name="result_unique">見た看板</string>
     <string name="result_review_left">復習が残っている看板</string>
     <string name="result_review_again">もう一度復習</string>
-    <string name="result_practice_all">全部練習</string>
+    <string name="result_practice_all">すべて練習する</string>
     <string name="result_done">完了</string>
     <string name="result_nothing_to_review">ここで復習する看板はありません。</string>
     <string name="result_no_cards">ここには練習できる看板がありません。</string>
@@ -129,25 +130,25 @@
     <string name="explore_search_clear">検索をクリア</string>
     <string name="explore_settings">設定</string>
     <string name="explore_resume_title">前回の続きから</string>
-    <string name="explore_resume_detail">%1$s・判定 %2$d/%3$d</string>
+    <string name="explore_resume_detail">%1$s・%2$d/%3$d 枚</string>
     <string name="explore_resume_action">練習を再開</string>
     <string name="explore_basics_section">まずは基本の看板から</string>
-    <string name="explore_basics_hint">場所はいりません</string>
+    <string name="explore_basics_hint">どこでも使える</string>
     <string name="basics_name">街でよく見る基本の看板</string>
-    <string name="basics_description">ドア、トイレ、営業時間、駅。誰かと話す前に出会う看板です。</string>
+    <string name="basics_description">ドア、トイレ、営業時間、駅。街に出てまず目にする看板です。</string>
     <string name="explore_areas_section">エリアから探す</string>
     <string name="explore_no_results">「%1$s」に合うエリア・場所・看板はありません。</string>
-    <string name="progress_known">%1$d/%2$d 覚えた</string>
+    <string name="progress_known">覚えた看板 %1$d/%2$d</string>
     <plurals name="signs_count">
-        <item quantity="other">%d 枚</item>
+        <item quantity="other">看板 %d 枚</item>
     </plurals>
     <string name="explore_load_failed">看板を読み込めませんでした。</string>
     <string name="source_saved">保存した看板</string>
     <string name="source_trip_day">旅の日程</string>
     <string name="source_place">場所</string>
 
-    <string name="collection_new">新しい</string>
-    <string name="collection_learning">もう一度</string>
+    <string name="collection_new">未学習</string>
+    <string name="collection_learning">要復習</string>
     <string name="collection_known">覚えた</string>
     <string name="collection_mode_all">すべて</string>
     <string name="collection_mode_review">復習</string>
@@ -166,11 +167,11 @@
     <string name="audio_listen">聞く</string>
     <string name="audio_playing">再生中</string>
     <string name="audio_unavailable">音声は準備中</string>
-    <string name="reading_hint">目安</string>
+    <string name="reading_hint">読みの目安</string>
 
     <string name="bookmark_save">看板を保存</string>
     <string name="bookmark_remove">保存を外す</string>
-    <string name="bookmark_limit">無料プランで保存できる看板は %2$d 枚までです（現在 %1$d 枚）。旅の計画を解放すると、もっと保存できます。</string>
+    <string name="bookmark_limit">無料プランで保存できる看板は %2$d 枚までです（現在 %1$d 枚）。ロックを解除すると、もっと保存できます。</string>
 
     <string name="saved_title">保存した看板</string>
     <string name="saved_quota">無料ブックマーク %1$d/%2$d 件使用中</string>
@@ -187,9 +188,9 @@
         <item quantity="other">%dか所</item>
     </plurals>
 
-    <string name="upgrade_title">旅の計画を解放</string>
-    <string name="upgrade_subtitle">学習はずっと無料です。旅の道具は、必要になったときに追加できます。</string>
-    <string name="upgrade_lead_bookmark">保存した看板が %2$d 枚中 %1$d 枚になりました。</string>
+    <string name="upgrade_title">旅行機能のロックを解除</string>
+    <string name="upgrade_subtitle">学習はずっと無料です。旅行機能は、必要になったときに追加できます。</string>
+    <string name="upgrade_lead_bookmark">無料で保存できる %2$d 枚をすべて使いました（現在 %1$d 枚）。</string>
     <string name="upgrade_lead_plan">旅の計画は、アップグレードで使えるようになります。</string>
     <string name="upgrade_lead_route">徒歩ルートは、アップグレードで使えるようになります。</string>
     <string name="upgrade_lead_bookmarks">ブックマーク無制限は、アップグレードで使えるようになります。</string>
@@ -202,8 +203,8 @@
     <string name="upgrade_free_note">看板・意味・発音・レビューは、これからも無料です。</string>
     <string name="upgrade_price_note">買い切り・定期購入なし</string>
     <string name="upgrade_price_unavailable">いまは価格を表示できません。</string>
-    <string name="upgrade_unlock">解放する</string>
-    <string name="upgrade_unlock_for">%1$s で解放する</string>
+    <string name="upgrade_unlock">ロックを解除</string>
+    <string name="upgrade_unlock_for">%1$sでロックを解除</string>
     <string name="upgrade_restore">購入を復元</string>
     <string name="upgrade_not_now">今はしない</string>
     <string name="upgrade_in_progress">Google Play の応答を待っています…</string>
@@ -211,8 +212,8 @@
     <string name="upgrade_failed">お支払いが完了しませんでした。料金は請求されていません。</string>
     <string name="upgrade_failed_store">いまは Google Play に接続できません。料金は請求されていません。</string>
     <string name="upgrade_failed_product">このアカウントでは、いまこの商品を購入できません。料金は請求されていません。</string>
-    <string name="upgrade_offline">オフラインです。インターネットに接続してから解放してください。</string>
-    <string name="upgrade_unlocked">解放しました。旅の計画が使えます。</string>
+    <string name="upgrade_offline">オフラインです。インターネットに接続してからロックを解除してください。</string>
+    <string name="upgrade_unlocked">ロックを解除しました。旅の計画が使えます。</string>
     <string name="upgrade_restored">復元しました。旅の計画がまた使えます。</string>
     <string name="upgrade_restore_none">以前の購入は見つかりませんでした。</string>
     <string name="upgrade_restore_failed">購入履歴を確認できませんでした。もう一度お試しください。</string>
@@ -244,13 +245,13 @@
     <string name="place_signs">ここで見られる看板</string>
     <string name="place_practice">ここの看板を練習</string>
     <string name="place_missing">この場所は利用できなくなりました。</string>
-    <string name="place_open">%1$s を開く</string>
+    <string name="place_open">%1$sを開く</string>
     <string name="lock_route">徒歩ルート</string>
     <string name="lock_add_to_plan">旅程に追加</string>
 
     <string name="reviews_title">レビュー</string>
-    <string name="reviews_partial">%1$s のレビューの一部を表示しています。</string>
-    <string name="reviews_source">%1$s のレビュー</string>
+    <string name="reviews_partial">%1$sのレビューの一部を表示しています。</string>
+    <string name="reviews_source">%1$sのレビュー</string>
     <string name="reviews_in_english">英語のレビュー</string>
     <string name="reviews_translated">翻訳</string>
     <string name="reviews_show_original">原文を表示</string>
@@ -263,12 +264,12 @@
     <string name="reviews_mismatch">レビューサービスでこの場所を特定できなかったため、レビューは表示していません。</string>
     <string name="reviews_network">レビューを読み込めませんでした。</string>
     <string name="reviews_not_connected">アプリ内ではレビューを表示できません。カカオマップで読めます。</string>
-    <string name="reviews_open_kakao">カカオマップでレビューを見る</string>
+    <string name="reviews_open_kakao">カカオマップでレビューを見る（韓国語）</string>
     <string name="reviews_example_place">これは例の場所なので、レビューはありません。</string>
     <string name="reviews_open_source">元のページを開く</string>
     <string name="reviews_provider_unknown">レビュー提供元</string>
     <string name="reviews_rating_spoken">5 段階中 %1$d</string>
-    <string name="reviews_for">%1$s のレビュー</string>
+    <string name="reviews_for">%1$sのレビュー</string>
 
     <string name="trip_error_title">旅行の名前を入力してください。</string>
     <string name="trip_error_end_before_start">終了日は開始日より前にできません。</string>
@@ -305,24 +306,24 @@
     <string name="add_choose_trip">旅行</string>
     <string name="add_choose_day">日にち</string>
     <string name="add_button">この日に追加</string>
-    <string name="add_added">%1$s に追加しました。</string>
+    <string name="add_added">%1$sに追加しました。</string>
     <string name="add_no_trips">まだ旅行がありません。</string>
     <string name="add_create_trip">旅行を作る</string>
     <string name="picker_title">登録済みの場所を追加</string>
     <string name="picker_search">場所を検索</string>
     <string name="picker_added">追加済み</string>
     <string name="picker_add">追加</string>
-    <string name="picker_add_named">%1$s を追加</string>
-    <string name="add_place_to">%1$s を旅程に追加</string>
+    <string name="picker_add_named">%1$sを追加</string>
+    <string name="add_place_to">%1$sを旅程に追加</string>
 
-    <string name="day_tab">%1$d 日目</string>
+    <string name="day_tab">%1$d日目</string>
     <string name="day_starts">%1$s 出発</string>
-    <string name="day_from">%1$s から</string>
+    <string name="day_from">%1$sから</string>
     <string name="day_no_origin">出発地なし</string>
     <string name="day_edit_start">出発を変更</string>
     <string name="day_add_place">場所を追加</string>
-    <string name="day_move_up">%1$s を上へ</string>
-    <string name="day_move_down">%1$s を下へ</string>
+    <string name="day_move_up">%1$sを上へ</string>
+    <string name="day_move_down">%1$sを下へ</string>
     <string name="day_times">%1$s〜%2$s</string>
     <plurals name="day_plus_days">
         <item quantity="other">+%1$d 日</item>
@@ -331,7 +332,7 @@
     <string name="day_leave_offset">出発 %1$s</string>
     <string name="day_end_offset">終了 %1$s</string>
     <string name="day_load_failed">この旅行を開けませんでした。</string>
-    <string name="stop_open">%1$s を編集</string>
+    <string name="stop_open">%1$sを編集</string>
     <string name="start_suggest_places">登録された場所</string>
     <string name="day_stay">滞在 %1$s</string>
     <string name="day_leg">徒歩 %1$s</string>
@@ -353,7 +354,7 @@
     <string name="stop_remove">この日から外す</string>
     <string name="stop_remove_title">この場所を外しますか？</string>
     <string name="stop_remove_body">この日からだけ外します。保存した看板と学習の記録は残ります。</string>
-    <string name="start_title">一日の出発</string>
+    <string name="start_title">出発の設定</string>
     <string name="start_time">出発時刻</string>
     <string name="start_origin">出発地</string>
     <string name="start_apply">適用</string>
@@ -366,8 +367,8 @@
     <string name="map_schematic">簡易地図です。道路は描いていません。</string>
     <string name="map_attribution">ルート: %1$s</string>
     <string name="map_leg_from_to">%1$s → %2$s</string>
-    <string name="map_leg_detail">%1$s · 徒歩 %2$s</string>
-    <string name="map_calculated_at">%1$s に計算</string>
+    <string name="map_leg_detail">%1$s・徒歩 %2$s</string>
+    <string name="map_calculated_at">%1$sに計算</string>
     <string name="map_refresh">再計算</string>
     <string name="map_open_external">カカオマップで開く</string>
     <string name="map_origin">出発</string>
@@ -382,8 +383,8 @@
     <string name="map_load_failed">ルートを開けませんでした。</string>
     <string name="map_missing">この旅行または場所はもうありません。</string>
     <string name="map_legs">区間</string>
-    <string name="map_select_leg">%1$s を表示</string>
-    <string name="map_route_to">%1$s までの徒歩ルート</string>
+    <string name="map_select_leg">%1$sを表示</string>
+    <string name="map_route_to">%1$sまでの徒歩ルート</string>
     <string name="origin_title">出発地を選ぶ</string>
     <string name="origin_search">登録された場所を検索</string>
     <string name="origin_suggested">おすすめの出発地</string>
@@ -391,7 +392,7 @@
     <string name="origin_city_hall">ソウル市庁</string>
     <string name="origin_use_current">現在地を使う</string>
     <string name="origin_current">現在地</string>
-    <string name="origin_explain_title">現在地を使いますか?</string>
+    <string name="origin_explain_title">現在地を使いますか？</string>
     <string name="origin_explain_body">出発地を決めるために一度だけ現在地を読み取ります。追跡はせず、その日の出発地として適用したときだけ保存します。</string>
     <string name="origin_explain_continue">続ける</string>
     <string name="origin_locating">現在地を探しています…</string>
@@ -402,7 +403,7 @@
     <string name="origin_empty">一致する場所はありません。</string>
     <string name="start_find">検索または現在地</string>
     <!-- この日を学ぶ · SC10 設定 (Phase 20) -->
-    <string name="study_title">この日を学ぶ</string>
+    <string name="study_title">この日の看板を予習</string>
     <string name="study_body">この日に訪れる場所の看板を、訪問順に練習します。</string>
     <plurals name="study_count">
         <item quantity="other">この日の看板 %d 枚</item>
@@ -414,17 +415,17 @@
     <string name="settings_open">設定</string>
     <string name="settings_language">アプリの言語</string>
     <string name="settings_purchase">購入</string>
-    <string name="settings_paid">このアカウントでは旅行プランが使えます。</string>
-    <string name="settings_free">無料版です。旅行プラン・ルート・ブックマーク無制限は買い切りの購入で使えます。</string>
+    <string name="settings_paid">旅の計画が使えます（購入済み）。</string>
+    <string name="settings_free">無料版です。旅の計画・ルート・ブックマーク無制限は買い切りの購入で使えます。</string>
     <string name="settings_status_unknown">いまは購入状況を確認できません。</string>
     <string name="settings_learning">学習</string>
     <string name="settings_reset_learning">学習記録をリセット</string>
-    <string name="settings_reset_title">学習記録をリセットしますか?</string>
+    <string name="settings_reset_title">学習記録をリセットしますか？</string>
     <string name="settings_reset_body">「知ってる」「知らない」の記録と途中の練習を消します。ブックマーク・旅行・購入はそのままです。</string>
     <string name="settings_reset_confirm">リセット</string>
     <string name="settings_reset_done">学習記録をリセットしました。</string>
     <string name="settings_clear_bookmarks">ブックマークを消去</string>
-    <string name="settings_clear_title">ブックマークをすべて消しますか?</string>
+    <string name="settings_clear_title">ブックマークをすべて消しますか？</string>
     <string name="settings_clear_body">保存した看板を消します。学習記録・旅行・購入はそのままです。</string>
     <string name="settings_clear_confirm">消去</string>
     <string name="settings_bookmarks_cleared">ブックマークを消しました。</string>
@@ -433,11 +434,11 @@
     <string name="settings_coach_reset_done">次の練習でスワイプの案内を表示します。</string>
     <string name="settings_about">このアプリについて</string>
     <string name="settings_audio_title">発音の音声</string>
-    <string name="settings_audio_body">韓国語ネイティブ話者の録音です。録音のない看板はローマ字表記だけを表示します。</string>
+    <string name="settings_audio_body">発音の音声は合成音声（読み上げ）で、一部の看板にだけあります。音声のない看板は、カタカナとローマ字の読みを表示します。</string>
     <string name="settings_privacy_title">プライバシー</string>
     <string name="settings_privacy_body">学習記録・ブックマーク・旅行はこの端末にだけ保存します。現在地は「現在地を使う」を選んだときだけ読み取り、その日の出発地として適用したときだけ保存します。</string>
     <string name="settings_photos_title">写真の出典</string>
-    <string name="settings_photos_body">場所の写真は韓国観光公社(公共ヌリ第3類型)と Wikimedia Commons のものです。各写真に出典とライセンスを表示します。</string>
+    <string name="settings_photos_body">場所の写真は、韓国観光公社（公共ヌリ第1類型・第3類型）、Wikimedia Commons、Flickr のものです。各写真に出典とライセンスを表示しています。</string>
     <string name="settings_legal_jp">特定商取引法に基づく表記</string>
     <string name="settings_legal_jp_body">日本語版の公開前に掲載します。</string>
     <string name="map_calculating">徒歩ルートを計算しています…</string>
@@ -446,7 +447,7 @@
     <string name="map_title_transit">公共交通ルート</string>
     <string name="map_mode_walk">徒歩</string>
     <string name="map_mode_transit">公共交通</string>
-    <string name="map_leg_detail_transit">%1$s · 公共交通 %2$s</string>
+    <string name="map_leg_detail_transit">%1$s・公共交通 %2$s</string>
     <plurals name="map_transfers">
         <item quantity="other">乗り換え %d 回</item>
     </plurals>
@@ -458,15 +459,15 @@
     <string name="map_step_other">乗り場までの徒歩・待ち時間 · %1$s</string>
     <string name="map_calculating_transit">公共交通ルートを計算しています…</string>
     <string name="map_needs_origin_transit">出発地を選ぶと公共交通ルートが表示されます。</string>
-    <string name="map_route_to_transit">%1$s までの公共交通ルート</string>
+    <string name="map_route_to_transit">%1$sまでの公共交通ルート</string>
     <string name="map_failure_no_route_transit">この区間の公共交通ルートが見つかりませんでした。</string>
     <string name="map_failure_unsupported_transit">公共交通ルートはまだ利用できません。</string>
     <string name="map_step_walk_untimed">徒歩</string>
     <string name="map_step_bus_untimed">バス %1$s</string>
     <string name="map_step_subway_untimed">地下鉄 %1$s</string>
-    <string name="saved_quota_over">%1$d 枚を保存中。無料プランは %2$d 枚までです。減らすか、アンロックすると追加できます。</string>
-    <string name="saved_a11y_listen">%1$s を聞く</string>
-    <string name="saved_a11y_practise">%1$s を練習する</string>
-    <string name="saved_a11y_remove">%1$s を保存から外す</string>
+    <string name="saved_quota_over">%1$d 枚を保存中。無料プランは %2$d 枚までです。減らすか、ロックを解除すると追加できます。</string>
+    <string name="saved_a11y_listen">%1$sを聞く</string>
+    <string name="saved_a11y_practise">%1$sを練習する</string>
+    <string name="saved_a11y_remove">%1$sを保存から外す</string>
     <string name="saved_a11y_remove_unavailable">表示できない看板を保存から外す</string>
 </resources>

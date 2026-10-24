@@ -282,7 +282,7 @@ private fun ReviewItem(review: Review, showingOriginal: Boolean, expanded: Boole
             review.author,
             review.rating?.let { stringResource(R.string.reviews_rating, it) },
             review.writtenAt?.let { formats.date(it.atZone(SEOUL).toLocalDate()) },
-        ).joinToString(" · ")
+        ).joinToString(stringResource(R.string.list_separator))
         // "★ 5" 는 스크린리더가 "black star 5" 로 읽는다. 뜻을 읽힌다(RVW-17).
         val spoken = listOfNotNull(review.author, review.rating?.let { stringResource(R.string.reviews_rating_spoken, it) }).joinToString(", ")
         if (meta.isNotEmpty()) Text(meta, style = MaterialTheme.typography.labelMedium, color = t.muted, modifier = Modifier.semantics { contentDescription = spoken })

@@ -177,7 +177,7 @@ fun DayPlanContent(
         item {
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 state.dates.forEachIndexed { i, d ->
-                    AppChip(stringResource(R.string.day_tab, i + 1) + " · " + formats.date(d), selected = d == state.date, onClick = { onAction(DayPlanAction.SelectDate(d)) })
+                    AppChip(stringResource(R.string.day_tab, i + 1) + stringResource(R.string.list_separator) + formats.date(d), selected = d == state.date, onClick = { onAction(DayPlanAction.SelectDate(d)) })
                 }
             }
         }
@@ -282,7 +282,7 @@ private fun StopRow(index: Int, row: StopRowUi, count: Int, readOnly: Boolean, b
                     }
                 }
                 Text(
-                    stringResource(R.string.day_stay, formats.duration(row.stop.stayMinutes)) + " · " +
+                    stringResource(R.string.day_stay, formats.duration(row.stop.stayMinutes)) + stringResource(R.string.list_separator) +
                         pluralStringResource(R.plurals.signs_count, row.signCount, row.signCount),
                     style = MaterialTheme.typography.labelMedium,
                     color = t.muted,

@@ -218,11 +218,11 @@ class LearnScreenTest {
 
     @Test
     @org.robolectric.annotation.Config(qualifiers = "ja-w390dp-h844dp")
-    fun `일본어 화면은 카타카나 읽기와 目安 표시를 로마자 위에 보인다 (설계서 8장 4절)`() {
+    fun `일본어 화면은 카타카나 읽기와 読みの目安 표시를 로마자 위에 보인다 (설계서 8장 4절)`() {
         val withReading = market.copy(reading = app.signkorean.domain.common.LocalizedText(mapOf(app.signkorean.domain.common.LocaleTag("ja") to "クッパプ")))
         compose.setContent { SignKoreanTheme { LearnContent(LearnUiState(loading = false, card = withReading, hasPlaces = true, face = Face.Back), {}, {}, true) } }
         compose.onNodeWithText("クッパプ").assertExists()
-        compose.onNodeWithText("目安").assertExists()
+        compose.onNodeWithText("読みの目安").assertExists()
         compose.onNodeWithText("roman").assertExists()
     }
 

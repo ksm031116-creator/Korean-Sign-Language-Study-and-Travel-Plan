@@ -178,7 +178,7 @@ class ReviewsTest {
         vm.onAction(ReviewsAction.OpenKakao)
         assertEquals(null, vm.effects.tryReceive().getOrNull())
         show(ReviewsUiState(loading = false, place = example.places.first(), reviews = ReviewState.NotConnected))
-        rule.onNodeWithText("View reviews on Kakao Map").assertDoesNotExist()
+        rule.onNodeWithText("View reviews on Kakao Map (in Korean)").assertDoesNotExist()
     }
 
     @Test
@@ -187,7 +187,7 @@ class ReviewsTest {
         val base = loaded(ReviewState.NotConnected).copy(kakaoAvailable = true)
         show(base) { actions = actions + it }
         rule.onNodeWithText("Reviews can't be shown in the app. You can read them on Kakao Map.").assertIsDisplayed()
-        rule.onNodeWithText("View reviews on Kakao Map").performClick()
+        rule.onNodeWithText("View reviews on Kakao Map (in Korean)").performClick()
         assertEquals(listOf<ReviewsAction>(ReviewsAction.OpenKakao), actions)
     }
 
@@ -195,7 +195,7 @@ class ReviewsTest {
     fun `KRL 원문 링크가 있으면 카카오맵 버튼을 따로 보이지 않는다`() {
         show(loaded(ReviewState.NoReviews("https://place.map.kakao.com/1")).copy(kakaoAvailable = true))
         rule.onNodeWithText("Open the original page").assertIsDisplayed()
-        rule.onNodeWithText("View reviews on Kakao Map").assertDoesNotExist()
+        rule.onNodeWithText("View reviews on Kakao Map (in Korean)").assertDoesNotExist()
     }
 
     @Test
@@ -219,13 +219,13 @@ class ReviewsTest {
     @Test
     fun `KRL 공급자가 다른 장소라고 하면 카카오맵 버튼도 보이지 않는다`() {
         show(loaded(ReviewState.PlaceMismatch).copy(kakaoAvailable = true))
-        rule.onNodeWithText("View reviews on Kakao Map").assertDoesNotExist()
+        rule.onNodeWithText("View reviews on Kakao Map (in Korean)").assertDoesNotExist()
     }
 
     @Test
     fun `KRL 연결 실패에서도 카카오맵 버튼을 보인다, 찾는 중에는 누를 수 없다`() {
         show(loaded(ReviewState.NetworkFailure).copy(kakaoAvailable = true, openingKakao = true))
-        rule.onNodeWithText("View reviews on Kakao Map").assertIsNotEnabled()
+        rule.onNodeWithText("View reviews on Kakao Map (in Korean)").assertIsNotEnabled()
     }
 
     @Test

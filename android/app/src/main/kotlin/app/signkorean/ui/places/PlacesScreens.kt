@@ -334,7 +334,7 @@ fun PlaceDetailContent(
             )
         }
         // 지역 · 장소 유형 (구현 계획 Phase 14 D3).
-        val where = listOfNotNull(state.area?.name?.text(), state.typeLabel?.text()).filter { it.isNotBlank() }.joinToString(" · ")
+        val where = listOfNotNull(state.area?.name?.text(), state.typeLabel?.text()).filter { it.isNotBlank() }.joinToString(stringResource(R.string.list_separator))
         if (where.isNotEmpty()) Text(where, style = MaterialTheme.typography.labelLarge, color = t.primary)
         Text(place.address.text(), style = MaterialTheme.typography.bodyMedium, color = t.muted)
         SecondaryButton(stringResource(R.string.reviews_title), onClick = onOpenReviews)

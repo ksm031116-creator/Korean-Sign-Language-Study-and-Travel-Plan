@@ -92,7 +92,7 @@ fun SwipeCoach(hasPlaces: Boolean, reduceMotion: Boolean, onDismiss: () -> Unit)
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.semantics(mergeDescendants = true) { heading() }) {
-                    Text(stringResource(R.string.coach_title) + " · ", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.coach_title) + stringResource(R.string.list_separator), style = MaterialTheme.typography.titleMedium)
                     KoreanText(stringResource(R.string.ko_coach_title), style = MaterialTheme.typography.titleMedium)
                 }
                 Box(Modifier.height(96.dp).fillMaxWidth().testTag(CoachTags.DEMO), contentAlignment = Alignment.Center) {
@@ -124,7 +124,7 @@ fun SwipeCoach(hasPlaces: Boolean, reduceMotion: Boolean, onDismiss: () -> Unit)
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(arrow, style = MaterialTheme.typography.titleMedium, color = t.primary, modifier = Modifier.width(28.dp))
-                        Text(stringResource(label) + " · ", style = MaterialTheme.typography.bodyMedium, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal)
+                        Text(stringResource(label) + stringResource(R.string.list_separator), style = MaterialTheme.typography.bodyMedium, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal)
                         KoreanText(stringResource(ko), style = MaterialTheme.typography.bodyMedium)
                     }
                 }

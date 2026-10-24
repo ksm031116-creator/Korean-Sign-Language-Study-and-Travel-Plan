@@ -211,7 +211,7 @@ private fun BasicsCard(state: ExploreUiState, onOpen: () -> Unit) {
         }
         // 좁은 화면에서는 한국어 이름이 한 덩어리로 다음 줄로 간다(글자마다 쪼개지지 않게).
         FlowRow(verticalArrangement = Arrangement.Center) {
-            Text(stringResource(R.string.basics_name) + " · ", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.basics_name) + stringResource(R.string.list_separator), style = MaterialTheme.typography.titleMedium)
             KoreanText(stringResource(R.string.ko_basics_name), style = MaterialTheme.typography.titleMedium, maxLines = 1)
         }
         Text(stringResource(R.string.basics_description), style = MaterialTheme.typography.bodyMedium, color = t.muted)
@@ -310,7 +310,7 @@ fun CollectionContent(state: CollectionUiState, onAction: (CollectionAction) -> 
         IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back)) }
         if (state.isBasics) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.basics_name) + " · ", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                Text(stringResource(R.string.basics_name) + stringResource(R.string.list_separator), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
                 KoreanText(stringResource(R.string.ko_basics_name), style = MaterialTheme.typography.headlineSmall)
             }
             Text(stringResource(R.string.basics_description), style = MaterialTheme.typography.bodyMedium, color = t.muted)
@@ -345,7 +345,7 @@ fun CollectionContent(state: CollectionUiState, onAction: (CollectionAction) -> 
         state.groups.forEach { g ->
             g.group?.let { group ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(group.label.text() + " · ", style = MaterialTheme.typography.labelLarge)
+                    Text(group.label.text() + stringResource(R.string.list_separator), style = MaterialTheme.typography.labelLarge)
                     KoreanText(group.koLabel, style = MaterialTheme.typography.labelLarge)
                 }
             }

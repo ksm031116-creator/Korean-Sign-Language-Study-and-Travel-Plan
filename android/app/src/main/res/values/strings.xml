@@ -27,6 +27,8 @@
     <string name="format_distance_km">%1$s km</string>
 
     <!-- 앱 셸 -->
+    <!-- 항목 구분점. 일본어는 가운뎃점(・)을 쓴다 (QA-19). -->
+    <string name="list_separator">" · "</string>
     <string name="tab_explore">Explore</string>
     <string name="tab_saved">Saved</string>
     <string name="tab_plan">Plan</string>
@@ -120,14 +122,14 @@
     <string name="result_practice_all">Practice all</string>
     <string name="result_done">Done</string>
     <string name="result_nothing_to_review">Nothing left to review here.</string>
-    <string name="result_no_cards">There are no signs to practise here.</string>
+    <string name="result_no_cards">There are no signs to practice here.</string>
 
     <!-- SC01 첫 실행 -->
     <string name="first_run_step">Step %1$d of %2$d</string>
     <string name="first_run_title_1">Read the city, one sign at a time.</string>
     <string name="first_run_body_1">You can already read a little Hangul. Now find out what the signs around Seoul mean.</string>
     <string name="first_run_title_2">A swipe is all it takes.</string>
-    <string name="first_run_body_2">Right if you know it, left if you don\'t. Your own judgement decides what comes back.</string>
+    <string name="first_run_body_2">Right if you know it, left if you don\'t. Your own judgment decides what comes back.</string>
     <string name="first_run_title_3">Your next stop starts here.</string>
     <string name="first_run_body_3">Swipe down to see the places that show the sign. Tap a card to flip it and see the meaning.</string>
     <string name="ko_first_run_art_1" translatable="false">한글</string>
@@ -197,8 +199,8 @@
     <string name="saved_quota">%1$d of %2$d free bookmarks used</string>
     <string name="saved_empty_title">No saved signs yet</string>
     <string name="saved_empty_body">Tap the star on a card to keep it here.</string>
-    <string name="saved_practice">Practise saved signs</string>
-    <string name="saved_practice_this">Practise</string>
+    <string name="saved_practice">Practice saved signs</string>
+    <string name="saved_practice_this">Practice</string>
     <string name="saved_unsave">Remove</string>
     <string name="saved_unavailable">This sign is no longer available.</string>
     <string name="saved_clear_filters">Clear filters</string>
@@ -206,7 +208,7 @@
 
 
     <!-- SC21 업그레이드 (PRD §14.1). 가격은 스토어가 준 문자열을 그대로 넣는다. 문구에 금액·통화 기호를 쓰지 않는다 (L10N-11). -->
-    <string name="upgrade_title">Unlock trip planning</string>
+    <string name="upgrade_title">Unlock the travel tools</string>
     <string name="upgrade_subtitle">Keep learning for free. Add the travel tools when you need them.</string>
     <string name="upgrade_lead_bookmark">You\'ve saved %1$d of %2$d signs.</string>
     <string name="upgrade_lead_plan">Trip planning is part of the upgrade.</string>
@@ -269,7 +271,7 @@
     <string name="place_example_no_route">Example places have no route and can\'t be added to a plan.</string>
     <string name="place_example_notice">This is an example of this kind of place, not a specific shop.</string>
     <string name="place_signs">Signs you can see here</string>
-    <string name="place_practice">Practise these signs</string>
+    <string name="place_practice">Practice these signs</string>
     <string name="place_missing">This place is no longer available.</string>
     <string name="place_open">Open %1$s</string>
     <string name="lock_route">Walking route</string>
@@ -292,7 +294,7 @@
     <string name="reviews_mismatch">We couldn\'t match this place with the review service, so no reviews are shown.</string>
     <string name="reviews_network">Couldn\'t load reviews.</string>
     <string name="reviews_not_connected">Reviews can\'t be shown in the app. You can read them on Kakao Map.</string>
-    <string name="reviews_open_kakao">View reviews on Kakao Map</string>
+    <string name="reviews_open_kakao">View reviews on Kakao Map (in Korean)</string>
     <string name="reviews_example_place">This is an example place, so it has no reviews.</string>
     <string name="reviews_open_source">Open the original page</string>
     <string name="reviews_provider_unknown">the review provider</string>
@@ -442,7 +444,7 @@
     <string name="start_find">Search or use my location</string>
     <!-- Study this day · SC10 설정 (Phase 20) -->
     <string name="study_title">Study this day</string>
-    <string name="study_body">Practise the signs you\'ll see at this day\'s places, in visiting order.</string>
+    <string name="study_body">Practice the signs you\'ll see at this day\'s places, in visiting order.</string>
     <plurals name="study_count">
         <item quantity="one">%d sign for this day</item>
         <item quantity="other">%d signs for this day</item>
@@ -454,7 +456,7 @@
     <string name="settings_open">Settings</string>
     <string name="settings_language">App language</string>
     <string name="settings_purchase">Purchase</string>
-    <string name="settings_paid">Trip planning is unlocked on this account.</string>
+    <string name="settings_paid">Trip planning is unlocked.</string>
     <string name="settings_free">Free version. Trip planning, routes and unlimited bookmarks need the one-time purchase.</string>
     <string name="settings_status_unknown">Couldn\'t check the purchase right now.</string>
     <string name="settings_learning">Learning</string>
@@ -473,11 +475,11 @@
     <string name="settings_coach_reset_done">The swipe guide will show on your next practice.</string>
     <string name="settings_about">About</string>
     <string name="settings_audio_title">Pronunciation audio</string>
-    <string name="settings_audio_body">Recordings by native Korean speakers. Signs without a recording show the romanization only.</string>
+    <string name="settings_audio_body">Pronunciation audio is computer-generated (text-to-speech) and is available for some signs. Signs without audio show the romanization.</string>
     <string name="settings_privacy_title">Privacy</string>
     <string name="settings_privacy_body">Your learning record, bookmarks and trips stay on this device. Your location is read only when you choose \"Use my current location\" and is saved only if you apply it as a day\'s start.</string>
     <string name="settings_photos_title">Photo credits</string>
-    <string name="settings_photos_body">Place photos come from the Korea Tourism Organization (KOGL Type 3) and Wikimedia Commons. Each photo shows its source and licence.</string>
+    <string name="settings_photos_body">Place photos come from the Korea Tourism Organization (KOGL Type 1 or Type 3), Wikimedia Commons and Flickr. Each photo shows its source and license.</string>
     <string name="settings_legal_jp">Notation based on the Act on Specified Commercial Transactions</string>
     <string name="settings_legal_jp_body">This notice will be published before the Japanese release.</string>
     <string name="map_calculating">Calculating the walking route…</string>
@@ -507,7 +509,7 @@
     <string name="map_step_subway_untimed">Subway %1$s</string>
     <string name="saved_quota_over">%1$d saved. The free plan keeps %2$d — remove some or unlock to save more.</string>
     <string name="saved_a11y_listen">Listen to %1$s</string>
-    <string name="saved_a11y_practise">Practise %1$s</string>
+    <string name="saved_a11y_practise">Practice %1$s</string>
     <string name="saved_a11y_remove">Remove %1$s from saved</string>
     <string name="saved_a11y_remove_unavailable">Remove the unavailable sign from saved</string>
 </resources>

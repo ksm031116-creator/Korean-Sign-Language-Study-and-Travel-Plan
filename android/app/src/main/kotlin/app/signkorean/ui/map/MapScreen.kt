@@ -124,7 +124,7 @@ fun MapContent(
         val calculating = stringResource(if (transit) R.string.map_calculating_transit else R.string.map_calculating)
         Text(stringResource(if (transit) R.string.map_title_transit else R.string.map_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
         val subtitle = when {
-            state.tripTitle != null && state.date != null -> app.signkorean.ui.plan.tripTitle(state.tripTitle) + " · " + formats.date(state.date)
+            state.tripTitle != null && state.date != null -> app.signkorean.ui.plan.tripTitle(state.tripTitle) + stringResource(R.string.list_separator) + formats.date(state.date)
             state.points.lastOrNull()?.place != null ->
                 stringResource(if (transit) R.string.map_route_to_transit else R.string.map_route_to, state.points.last().name())
             else -> null
@@ -260,7 +260,7 @@ private fun TransitDetail(transit: app.signkorean.domain.route.TransitSummary, t
     val language = app.signkorean.domain.common.LocaleTag(stringResource(R.string.format_locale))
     val transfers = if (transit.transfers == 0) stringResource(R.string.map_no_transfers) else pluralStringResource(R.plurals.map_transfers, transit.transfers, transit.transfers)
     val fare = transit.fareWon?.let { stringResource(R.string.map_fare, java.text.NumberFormat.getIntegerInstance().format(it)) }
-    Text(listOfNotNull(transfers, fare).joinToString(" · "), style = MaterialTheme.typography.bodyMedium)
+    Text(listOfNotNull(transfers, fare).joinToString(stringResource(R.string.list_separator)), style = MaterialTheme.typography.bodyMedium)
     transit.steps.forEach { step ->
         // 공급자가 시간을 주지 않은 단계는 시간 없이 쓴다(0분으로 지어내지 않는다).
         val time = step.seconds?.let { formats.duration(stepMinutes(it)) }

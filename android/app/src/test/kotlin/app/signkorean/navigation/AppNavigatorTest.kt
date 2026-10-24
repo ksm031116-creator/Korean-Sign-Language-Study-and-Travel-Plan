@@ -26,7 +26,7 @@ class AppNavigatorTest {
         val first = nav.state.value.current.id
         nav.push(Route(ScreenId.SC08, "t-market-1"))
         nav.push(Route(ScreenId.SC07, "gwangjang"))
-        nav.openLearn() // SC07 의 Practise these signs
+        nav.openLearn() // SC07 의 Practice these signs
         assertEquals(listOf(Route(ScreenId.SC02), Route(ScreenId.SC03, "area:myeongdong"), Route(ScreenId.SC04)), routes())
         assertNotEquals("새 항목이라 새 ViewModel 을 받는다", first, nav.state.value.current.id)
         assertTrue(nav.back())

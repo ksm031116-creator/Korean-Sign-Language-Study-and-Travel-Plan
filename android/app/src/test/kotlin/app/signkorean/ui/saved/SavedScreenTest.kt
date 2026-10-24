@@ -44,7 +44,7 @@ class SavedScreenTest {
         compose.onNodeWithTag(SavedTags.item("gone")).assertExists()
         // 두 줄 모두 해제할 수 있고, 학습 시작은 남아 있는 카드에만 있다.
         compose.onAllNodesWithText("Remove").assertCountEquals(2)
-        compose.onAllNodesWithText("Practise").assertCountEquals(1)
+        compose.onAllNodesWithText("Practice").assertCountEquals(1)
     }
 
     @Test
@@ -100,7 +100,7 @@ class SavedScreenTest {
             ),
         )
         compose.setContent { SignKoreanTheme { SavedContent(state) {} } }
-        compose.onNodeWithContentDescription("Practise 화장실").assertExists()
+        compose.onNodeWithContentDescription("Practice 화장실").assertExists()
         compose.onNodeWithContentDescription("Remove 화장실 from saved").assertExists()
         compose.onNodeWithContentDescription("Remove the unavailable sign from saved").assertExists()
     }

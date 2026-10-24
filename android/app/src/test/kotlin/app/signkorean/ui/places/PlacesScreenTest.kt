@@ -134,7 +134,7 @@ class PlacesScreenTest {
         val state = PlaceDetailUiState(loading = false, place = example, area = ContentFixtures.area(), signs = listOf(gukbap), selectedId = gukbap.id)
         rule.setContent { SignKoreanTheme { PlaceDetailContent(state, {}, {}) } }
         rule.onNodeWithText("This is an example of this kind of place, not a specific shop.").assertIsDisplayed()
-        rule.onNodeWithText("Practise these signs").assertExists()
+        rule.onNodeWithText("Practice these signs").assertExists()
     }
 
     @Test
