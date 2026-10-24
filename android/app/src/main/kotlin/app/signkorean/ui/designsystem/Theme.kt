@@ -107,6 +107,17 @@ fun SignKoreanTheme(content: @Composable () -> Unit) {
         error = t.danger,
         onError = Color.White,
         errorContainer = t.dangerSoft,
+        // 지정하지 않으면 Material 기본 보라빛이 하단 탭·선택 표시·대화상자·날짜/시간 선택기에 나온다 (QA-32).
+        // 디자인 시스템은 무채색 바탕 + 남색 primary 다.
+        secondaryContainer = t.primarySoft,
+        onSecondaryContainer = t.primaryDark,
+        tertiaryContainer = t.primarySoft,
+        onTertiaryContainer = t.primaryDark,
+        surfaceContainerLowest = t.surface,
+        surfaceContainerLow = t.paper,
+        surfaceContainer = t.surface,
+        surfaceContainerHigh = t.surface,
+        surfaceContainerHighest = t.paper,
     )
     CompositionLocalProvider(LocalSignKoreanTokens provides t) {
         MaterialTheme(colorScheme = scheme, typography = SignKoreanTypography, content = content)
