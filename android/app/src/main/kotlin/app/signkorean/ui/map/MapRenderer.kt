@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -97,7 +98,12 @@ object SchematicMapRenderer : MapRenderer {
                             path.forEachIndexed { j, c -> project(c).let { p -> if (j == 0) moveTo(p.x, p.y) else lineTo(p.x, p.y) } }
                         }
                         val chosen = i == selected
-                        drawPath(line, if (chosen) t.primary else t.muted.copy(alpha = 0.6f), style = Stroke(width = if (chosen) 10f else 6f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+                        val color = if (chosen) t.primary else t.muted.copy(alpha = 0.6f)
+                        drawPath(line, color, style = Stroke(width = if (chosen) 10f else 6f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+                        // 정류장까지 걷는 부분은 경로에 없다. 장소 번호와 선 끝을 점선으로 잇는다 (QA-17).
+                        LegConnectors.of(points.getOrNull(leg.from)?.coordinate, points.getOrNull(leg.to)?.coordinate, path).forEach { (a, b) ->
+                            drawLine(color, project(a), project(b), strokeWidth = if (chosen) 6f else 4f, cap = StrokeCap.Round, pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 12f)))
+                        }
                     }
                     points.forEach { point ->
                         val c = point.coordinate ?: return@forEach
