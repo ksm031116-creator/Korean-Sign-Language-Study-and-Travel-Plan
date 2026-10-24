@@ -172,6 +172,13 @@ class HttpProvidersTest {
     }
 
     @Test
+    fun `QA-06 공급자가 없는 서버(501 UNSUPPORTED)는 일시 오류가 아니라 Unsupported`() = runBlocking {
+        status = 501
+        body = """{"error":{"code":"UNSUPPORTED","retryable":false}}"""
+        assertEquals(PlaceSummaryResult.Unsupported, HttpPlaceSummaryProvider(client).summaries(CardId("t"), LocaleTag("en")))
+    }
+
+    @Test
     fun `경로 조각은 인코딩한다`() = runBlocking {
         body = """{"items":[],"attribution":"x","availability":"full"}"""
         HttpReviewProvider(client).reviews(PlaceId("a b/c"), LocaleTag("en"))

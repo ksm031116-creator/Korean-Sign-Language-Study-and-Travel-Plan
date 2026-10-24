@@ -107,6 +107,14 @@ class PlacesViewModelTest {
     }
 
     @Test
+    fun `QA-06 평점·리뷰 공급자가 없으면 다시 시도 안내를 띄우지 않는다`() = runTest {
+        summaries.unsupported = true
+        val vm = list()
+        assertEquals(SummaryState.Unsupported, vm.state.value.summary)
+        assertEquals(3, vm.state.value.placeCount)
+    }
+
+    @Test
     fun `요약을 못 받아도 장소는 보이고 다시 시도할 수 있다`() = runTest {
         summaries.fail = true
         val vm = list()

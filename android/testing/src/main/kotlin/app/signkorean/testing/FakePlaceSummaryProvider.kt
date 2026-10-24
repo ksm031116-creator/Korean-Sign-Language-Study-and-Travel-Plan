@@ -12,6 +12,8 @@ import kotlinx.coroutines.CompletableDeferred
 class FakePlaceSummaryProvider(
     @Volatile var summaries: Map<PlaceId, PlaceSummary> = emptyMap(),
     @Volatile var fail: Boolean = false,
+    /** 공급자가 없는 서버(UNSUPPORTED)처럼 답한다. */
+    @Volatile var unsupported: Boolean = false,
 ) : PlaceSummaryProvider {
     val requests = mutableListOf<Pair<CardId, LocaleTag>>()
 
@@ -26,6 +28,10 @@ class FakePlaceSummaryProvider(
             gate.await()
             gate = CompletableDeferred()
         }
-        return if (fail) PlaceSummaryResult.Unavailable else PlaceSummaryResult.Loaded(summaries)
+        return when {
+            unsupported -> PlaceSummaryResult.Unsupported
+            fail -> PlaceSummaryResult.Unavailable
+            else -> PlaceSummaryResult.Loaded(summaries)
+        }
     }
 }

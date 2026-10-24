@@ -48,6 +48,9 @@ sealed interface PlaceSummaryResult {
 
     /** 서버에 닿지 않거나 실패했다. 장소 이름·사진·주소는 콘텐츠 팩으로 그대로 보인다. */
     data object Unavailable : PlaceSummaryResult
+
+    /** 평점·리뷰 공급자가 없다(서버 UNSUPPORTED, 또는 서버 없는 빌드). 다시 시도해도 같으므로 안내하지 않는다 (QA-06). */
+    data object Unsupported : PlaceSummaryResult
 }
 
 /** 장소 요약 포트 (설계서 §6.6). 구현은 중계 서버 HTTP (Phase 15). */

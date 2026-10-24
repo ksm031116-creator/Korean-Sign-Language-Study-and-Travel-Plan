@@ -51,6 +51,9 @@ sealed interface SummaryState {
     data object Loading : SummaryState
     data class Loaded(val byPlace: Map<PlaceId, PlaceSummary>) : SummaryState
     data object Unavailable : SummaryState
+
+    /** 평점·리뷰 공급자가 없다. 화면은 아무 안내도 하지 않는다 (QA-06). */
+    data object Unsupported : SummaryState
 }
 
 data class PlacesUiState(
@@ -151,7 +154,7 @@ class PlacesViewModel(
         _state.update {
             it.copy(summary = when (result) {
                 is PlaceSummaryResult.Loaded -> SummaryState.Loaded(result.byPlace)
-                PlaceSummaryResult.Unavailable -> SummaryState.Unavailable
+                PlaceSummaryResult.Unavailable, PlaceSummaryResult.Unsupported -> SummaryState.Unavailable
             })
         }
     }
