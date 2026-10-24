@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import app.signkorean.domain.common.LocaleTag
 import app.signkorean.domain.content.ContentRepository
 import app.signkorean.domain.locale.CurrentLocale
+import app.signkorean.domain.locale.PinAppLanguage
 import app.signkorean.domain.locale.ResolveAppLanguage
 import app.signkorean.domain.onboarding.OnboardingStore
 import kotlinx.coroutines.CancellationException
@@ -62,6 +63,8 @@ class FirstRunViewModel(
         viewModelScope.launch {
             try {
                 val languages = content.load().selectableLocales(includeDraftLanguages)
+                // 기기 언어가 지원 언어가 아니면 정한 언어를 저장해 시스템 부품도 같은 언어를 쓰게 한다 (QA-03).
+                PinAppLanguage(currentLocale)(languages)
                 _state.update { it.copy(languages = languages, current = ResolveAppLanguage(currentLocale)(languages)) }
             } catch (e: CancellationException) {
                 throw e

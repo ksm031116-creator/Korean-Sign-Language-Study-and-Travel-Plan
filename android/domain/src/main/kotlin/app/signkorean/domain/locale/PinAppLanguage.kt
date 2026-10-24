@@ -10,5 +10,12 @@ import app.signkorean.domain.common.LocaleTag
  */
 class PinAppLanguage(private val currentLocale: CurrentLocale) {
 
-    operator fun invoke(supported: List<LocaleTag>): LocaleTag? = null
+    operator fun invoke(supported: List<LocaleTag>): LocaleTag? {
+        if (currentLocale.selected() != null || supported.isEmpty()) return null
+        val device = currentLocale.deviceTags().firstOrNull()?.let(LanguagePolicy::normalize)
+        val resolved = ResolveAppLanguage(currentLocale)(supported)
+        if (device == resolved) return null
+        currentLocale.select(resolved)
+        return resolved
+    }
 }
