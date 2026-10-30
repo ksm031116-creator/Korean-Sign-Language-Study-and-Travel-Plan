@@ -148,5 +148,77 @@
   "heard": "포토존",
   "ok": true,
   "attempts": 1
+ },
+ "t-tower-1": {
+  "word": "전망대",
+  "heard": "전망대",
+  "ok": true,
+  "attempts": 1
+ },
+ "t-tower-2": {
+  "word": "기념품",
+  "heard": "기념품",
+  "ok": true,
+  "attempts": 1
+ },
+ "t-station-1": {
+  "word": "교통카드 충전",
+  "heard": "교통카드 충전",
+  "ok": true,
+  "attempts": 1
+ },
+ "t-station-2": {
+  "word": "고객안내센터",
+  "heard": "고객 안내 센터",
+  "ok": true,
+  "attempts": 1
+ },
+ "t-park-1": {
+  "word": "산책로",
+  "heard": "산책로",
+  "ok": true,
+  "attempts": 1
+ },
+ "t-park-2": {
+  "word": "쉼터",
+  "heard": "쉼터",
+  "ok": true,
+  "attempts": 1
+ },
+ "t-services-1": {
+  "word": "약국",
+  "heard": "약국",
+  "ok": true,
+  "attempts": 1
+ },
+ "t-services-2": {
+  "word": "병원",
+  "heard": "병원",
+  "ok": true,
+  "attempts": 1
+ },
+ "t-services-3": {
+  "word": "은행",
+  "heard": "은행",
+  "ok": true,
+  "attempts": 1
+ },
+ "t-services-4": {
+  "word": "환전",
+  "heard": "환전",
+  "ok": true,
+  "attempts": 1
+ },
+ "b01": {
+  "word": "화장실",
+  "heard": "화장실",
+  "ok": true,
+  "attempts": 1
+ },
+ "b02": {
+  "word": "남자 화장실",
+  "heard": "남자 화장실",
+  "ok": true,
+  "attempts": 1
  }
 }
