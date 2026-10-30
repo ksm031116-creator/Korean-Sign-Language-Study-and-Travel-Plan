@@ -1,4 +1,18 @@
 {
+ "b01": {
+  "source": "4c35a109fe1c49df9731f35d9c2a9cc180c8ca5fa66f6abd03b427c8148ae302",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "3df45eb406f9e289a28582816dc1f2e6c73242d4502767569dc0e84d5c2f3d5f",
+  "bytes": 8682,
+  "durationMs": 1472
+ },
+ "b02": {
+  "source": "36bd3241bf17af5b539aca567a85b62b4244d1faec9207450c73a9a27161dc0d",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "f0e8aec05c9e4bad1d6e92cd36388bd49968ec8f4329a0939611e1b058e32777",
+  "bytes": 14120,
+  "durationMs": 2415
+ },
  "t-cafe-1": {
   "source": "d31d175e2d706564b6d7ee57a39c73cd63f2fd35a4cedd1fb3682fba27cf8107",
   "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
@@ -125,6 +139,48 @@
   "bytes": 9935,
   "durationMs": 1528
  },
+ "t-park-1": {
+  "source": "7830184102a72ff7a7695e63666f73864486188daf977cdeffb6de1f7c8e6921",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "d2556ff166823bd8bd241bd2c7a338b182bbcf1c41f06f0aa6d723a18cf80a45",
+  "bytes": 9332,
+  "durationMs": 1454
+ },
+ "t-park-2": {
+  "source": "d2a71e7e13f701430192ee7826f3cd1c6ad58ae5db718688e5e895a6d1907da5",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "d8f3c6f9c0d25f9f3cc810fc6ea584e9435b1e6777f0184c2de226b8a2ccc796",
+  "bytes": 8277,
+  "durationMs": 1291
+ },
+ "t-services-1": {
+  "source": "cec16babc5fd065df27955fd66f2687d68f65ee3a49ebb8cee0254a78bc7b586",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "06be11a9dbf2b999ad45fb0533974723bb2fe8063f2e36981c69c63877657fae",
+  "bytes": 7162,
+  "durationMs": 971
+ },
+ "t-services-2": {
+  "source": "a25009fd4afb670d78d9d91f0df8b8c7ba2c4f9e9769542fea77e06fb81280e3",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "34c132b717ebb8b9d92a5b8346057f07e04b650d41da911449352e143b685d47",
+  "bytes": 6759,
+  "durationMs": 1061
+ },
+ "t-services-3": {
+  "source": "88f7a3ba1e0053bede5d30008a652de6f9d3324d03a6e90e7d275cc75b266f5a",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "a563217b1e5ba26213b825cebe59009f9a17d7fd017c257f52654f6804e250c1",
+  "bytes": 5962,
+  "durationMs": 925
+ },
+ "t-services-4": {
+  "source": "d7767d7ba8013efc8a0f06c4f12ffcd6721c8cfc7c8aab2dbc01f411fc83b201",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "94b28a5531f8c5a29c1dcc457628f99c1b20ad792daaf14d11d12537e5a4a320",
+  "bytes": 7100,
+  "durationMs": 1090
+ },
  "t-shopping-1": {
   "source": "c458649c892bb8215df99859f00b24a6e42eb45b39d356c20e1a75ed0701f2db",
   "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
@@ -146,6 +202,20 @@
   "bytes": 5745,
   "durationMs": 748
  },
+ "t-station-1": {
+  "source": "bc9cce30de3e8b74fb67f2cf5310b5b042335e0d280f861190f277758d4e764c",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "296053536288b30e53863c3f6106efbd2d0c35d8edc8669cbd1a3f2bc1cf810a",
+  "bytes": 14243,
+  "durationMs": 2337
+ },
+ "t-station-2": {
+  "source": "39981fcb3e17a5c29d2e59cca814394e8c828dcf92ab1be4f3d6c2deaa833321",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "750ae9752cb0256d05ce3b3a20d9c583614b06bf7cce0d123f422affab5b97c2",
+  "bytes": 14764,
+  "durationMs": 2479
+ },
  "t-street-1": {
   "source": "4819f3b0a0273383d6f6923b33b91c5912989acecfb4c4d5defe873848484ffa",
   "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
@@ -166,5 +236,19 @@
   "sha256": "f590c3dc4f448822b4804d00b6fb73b8a767e9184e8b2168b20cc8cfa44736aa",
   "bytes": 7784,
   "durationMs": 1210
+ },
+ "t-tower-1": {
+  "source": "0b9bc67483a5bb88bd0359ae1771a256e718b5a4cfcbb6940acd123487650375",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "bf6a9dd3704fab637e5f921f097cd0716ff90347c5b793ca6aa4a30587188d06",
+  "bytes": 9236,
+  "durationMs": 1485
+ },
+ "t-tower-2": {
+  "source": "f463829071ffc583ddcf1dbeb048f5d7310a19d1a5a355b53cdb83fccc73f06c",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "3ecccc65dee536daf7ee4e62d324ff12ec9a4676531162fc55b0d8d84bc19f5c",
+  "bytes": 10471,
+  "durationMs": 1460
  }
 }
