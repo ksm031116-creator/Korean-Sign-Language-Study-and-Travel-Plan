@@ -1,5 +1,5 @@
 /* 자동 생성 파일 — .work/generate_tts.py 로 다시 만든다. 직접 고치지 않는다.
- * 발음: Gemini TTS (gemini-3.8-flash-tts, voice Kore) · 생성일 2026-10-30
+ * 발음: Gemini TTS (gemini-3.8-flash-tts, voice Kore) · 생성일 2026-11-02
  */
 window.AUDIO_FILES = {
  "t-palace-1": "audio/t-palace-1.mp3",
@@ -37,5 +37,18 @@ window.AUDIO_FILES = {
  "t-services-3": "audio/t-services-3.mp3",
  "t-services-4": "audio/t-services-4.mp3",
  "b01": "audio/b01.mp3",
- "b02": "audio/b02.mp3"
+ "b02": "audio/b02.mp3",
+ "b03": "audio/b03.mp3",
+ "b04": "audio/b04.mp3",
+ "b05": "audio/b05.mp3",
+ "b06": "audio/b06.mp3",
+ "b07": "audio/b07.mp3",
+ "b08": "audio/b08.mp3",
+ "b09": "audio/b09.mp3",
+ "b10": "audio/b10.mp3",
+ "b11": "audio/b11.mp3",
+ "b12": "audio/b12.mp3",
+ "b13": "audio/b13.mp3",
+ "b14": "audio/b14.mp3",
+ "b15": "audio/b15.mp3"
 };

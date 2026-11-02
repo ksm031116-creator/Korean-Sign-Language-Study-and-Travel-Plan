@@ -220,5 +220,89 @@
   "heard": "남자 화장실",
   "ok": true,
   "attempts": 1
+ },
+ "b03": {
+  "word": "여자 화장실",
+  "heard": "여자 화장실",
+  "ok": true,
+  "attempts": 1
+ },
+ "b04": {
+  "word": "장애인 화장실",
+  "heard": "장애인 화장실",
+  "ok": true,
+  "attempts": 1
+ },
+ "b05": {
+  "word": "수유실",
+  "heard": "수유실",
+  "ok": true,
+  "attempts": 1
+ },
+ "b06": {
+  "word": "미세요",
+  "heard": "미세요",
+  "ok": true,
+  "attempts": 1
+ },
+ "b07": {
+  "word": "당기세요",
+  "heard": "당기세요",
+  "ok": true,
+  "attempts": 1
+ },
+ "b08": {
+  "word": "입구",
+  "heard": "입구",
+  "ok": true,
+  "attempts": 1
+ },
+ "b09": {
+  "word": "출구",
+  "heard": "출구",
+  "ok": true,
+  "attempts": 1
+ },
+ "b10": {
+  "word": "비상구",
+  "heard": "비상구",
+  "ok": true,
+  "attempts": 1
+ },
+ "b11": {
+  "word": "영업중",
+  "heard": "영업 중",
+  "ok": true,
+  "attempts": 1
+ },
+ "b12": {
+  "word": "준비중",
+  "heard": "준비 중",
+  "ok": true,
+  "attempts": 1
+ },
+ "b13": {
+  "word": "휴무",
+  "heard": "휴무",
+  "ok": true,
+  "attempts": 1
+ },
+ "b14": {
+  "word": "24시간",
+  "heard": "이십사 시간",
+  "ok": true,
+  "attempts": 1
+ },
+ "b15": {
+  "word": "금연",
+  "heard": "금연",
+  "ok": true,
+  "attempts": 1
+ },
+ "b16": {
+  "word": "촬영 금지",
+  "heard": null,
+  "ok": false,
+  "attempts": 1
  }
 }
