@@ -13,6 +13,97 @@
   "bytes": 14120,
   "durationMs": 2415
  },
+ "b03": {
+  "source": "5f2fec83fab158a47e5346eddbb9d63ed3454baa61ada687a029ba1ca2ea546a",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "b432999355d4d2320e2feb581084cdceefd48bc9ef90c3cdf4081fb3cba79f75",
+  "bytes": 15401,
+  "durationMs": 2354
+ },
+ "b04": {
+  "source": "f916cb1dbf9b418bf3bc08b048e2aad372f201f8ab45a15cadc3ddd0647839c2",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "991adfad38035c45ee85a8fe1497feb35a2a910f4b094054d7562cb300fd4d23",
+  "bytes": 13653,
+  "durationMs": 2286
+ },
+ "b05": {
+  "source": "c69b0a2de0389e42b5be1a9c54bbaa565ff7ca88d223e496d6190976e6fa4995",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "872bc69e3b83e21cda740304f45440ba023a7c3f8e77d18cad7c5646f139ec88",
+  "bytes": 8032,
+  "durationMs": 1220
+ },
+ "b06": {
+  "source": "611bb9f478ba70c33853ea7a3a09f8bdc5dcae8d9f8345f38b837fd8866e0753",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "127f18ae608f5502e1cd0b10d68f63aab5ffc12a21bee743dd18d5d3afdc1d96",
+  "bytes": 7254,
+  "durationMs": 1165
+ },
+ "b07": {
+  "source": "7d5c6d79c895b66703a7aa6da8996a43e4e1847a66b57b09b385b604a9d0ae05",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "3b1e64ce9406a5f0886f87228f34677cdf62b60ed32793b760e38dfbc77bda16",
+  "bytes": 10196,
+  "durationMs": 1418
+ },
+ "b08": {
+  "source": "5f1dca1a5e3c0c2c19ee7e02b3636eb78c0bac3be95d15d1a43afd6c92615535",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "0cb9c02ad9d97648c0e617ac5b2bdfac336d9893ebaa6ab6689b84f55a1f4dea",
+  "bytes": 8191,
+  "durationMs": 1005
+ },
+ "b09": {
+  "source": "a1ef301eb5f4f2c875cfd5bd8153ccc6acf60fbf9a5f59dc70ef38363f1c8749",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "197956051f96db7da4cbd60e855be5fad6f5699f1a3981ea4528666ef1be5b1f",
+  "bytes": 8021,
+  "durationMs": 1115
+ },
+ "b10": {
+  "source": "d74c3e250ee12366faaeb3eac0bdd6c74c61842d98dd5bfd15c76d4579abb85d",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "8ce13fd01f467d56fba30c9621e38d124c5c2f4e49c7110bdeb3ab14e2c98f3c",
+  "bytes": 9170,
+  "durationMs": 1310
+ },
+ "b11": {
+  "source": "24ad89dae0d93a6f1a1d585e5a336c2b9705cfaf0fa2e777b896c41cd657b6a7",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "da5f6148ef2117cef8f1e441ebc7b5c5511df8b9ab2fe090796417658e218a7e",
+  "bytes": 8266,
+  "durationMs": 1304
+ },
+ "b12": {
+  "source": "ba0f2af4716e5d4cd14939f66c4acd1cc1319dcc77531dd84df93dbc7e7ce8f7",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "cfe4c6d3b0cef62101a013ccfbf43e3d8c5726f5066889601291f7c51a46c0be",
+  "bytes": 8879,
+  "durationMs": 1296
+ },
+ "b13": {
+  "source": "92f25d997f72ffbfe568253a334036d271eae046204e5747d8ad4cd9941470f3",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "9b8c8497184b294f9535498ee6c9e7a22b0052f56558db46535bdcf2eaeebd9f",
+  "bytes": 8343,
+  "durationMs": 1140
+ },
+ "b14": {
+  "source": "0a127bbf7e52aa89fd90ca0e1cedaf96f63e5a5b30e2997b5ce48d9bdefa0498",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "044838d46c258c029b88874bc706113b5b00c4198b6b7bbe42ead6f4c79738a3",
+  "bytes": 13905,
+  "durationMs": 2208
+ },
+ "b15": {
+  "source": "eeb509578f5812f04eb2e43353abe6bc628096762d5af3578876359438d52d5b",
+  "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",
+  "sha256": "b9c0db312011c9dfa32c7c8efa28ea4e421e16a16d7e057941e8a1b536848eb8",
+  "bytes": 6717,
+  "durationMs": 1064
+ },
  "t-cafe-1": {
   "source": "d31d175e2d706564b6d7ee57a39c73cd63f2fd35a4cedd1fb3682fba27cf8107",
   "encoder": "-ac 1 -ar 24000 -c:a aac -b:a 40k -map_metadata -1 -fflags +bitexact -flags:a +bitexact",

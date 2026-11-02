@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "version": "f55d706f092a",
+ "version": "d3a9e79f148e",
  "locales": {
   "en": "reviewed",
   "ja": "draft"
@@ -1347,7 +1347,12 @@
    },
    "pictogram": "women",
    "plateColor": "#2f6fb0",
-   "audio": null,
+   "audio": {
+    "path": "audio/b03.m4a",
+    "sha256": "b432999355d4d2320e2feb581084cdceefd48bc9ef90c3cdf4081fb3cba79f75",
+    "bytes": 15401,
+    "durationMs": 2354
+   },
    "reviewed": true
   },
   {
@@ -1369,7 +1374,12 @@
    },
    "pictogram": "accessible",
    "plateColor": "#2f6fb0",
-   "audio": null,
+   "audio": {
+    "path": "audio/b04.m4a",
+    "sha256": "991adfad38035c45ee85a8fe1497feb35a2a910f4b094054d7562cb300fd4d23",
+    "bytes": 13653,
+    "durationMs": 2286
+   },
    "reviewed": true
   },
   {
@@ -1391,7 +1401,12 @@
    },
    "pictogram": "nursing",
    "plateColor": "#2f6fb0",
-   "audio": null,
+   "audio": {
+    "path": "audio/b05.m4a",
+    "sha256": "872bc69e3b83e21cda740304f45440ba023a7c3f8e77d18cad7c5646f139ec88",
+    "bytes": 8032,
+    "durationMs": 1220
+   },
    "reviewed": true
   },
   {
@@ -1413,7 +1428,12 @@
    },
    "pictogram": null,
    "plateColor": "#3a7d44",
-   "audio": null,
+   "audio": {
+    "path": "audio/b06.m4a",
+    "sha256": "127f18ae608f5502e1cd0b10d68f63aab5ffc12a21bee743dd18d5d3afdc1d96",
+    "bytes": 7254,
+    "durationMs": 1165
+   },
    "reviewed": true
   },
   {
@@ -1435,7 +1455,12 @@
    },
    "pictogram": null,
    "plateColor": "#3a7d44",
-   "audio": null,
+   "audio": {
+    "path": "audio/b07.m4a",
+    "sha256": "3b1e64ce9406a5f0886f87228f34677cdf62b60ed32793b760e38dfbc77bda16",
+    "bytes": 10196,
+    "durationMs": 1418
+   },
    "reviewed": true
   },
   {
@@ -1457,7 +1482,12 @@
    },
    "pictogram": null,
    "plateColor": "#3a7d44",
-   "audio": null,
+   "audio": {
+    "path": "audio/b08.m4a",
+    "sha256": "0cb9c02ad9d97648c0e617ac5b2bdfac336d9893ebaa6ab6689b84f55a1f4dea",
+    "bytes": 8191,
+    "durationMs": 1005
+   },
    "reviewed": true
   },
   {
@@ -1479,7 +1509,12 @@
    },
    "pictogram": null,
    "plateColor": "#3a7d44",
-   "audio": null,
+   "audio": {
+    "path": "audio/b09.m4a",
+    "sha256": "197956051f96db7da4cbd60e855be5fad6f5699f1a3981ea4528666ef1be5b1f",
+    "bytes": 8021,
+    "durationMs": 1115
+   },
    "reviewed": true
   },
   {
@@ -1501,7 +1536,12 @@
    },
    "pictogram": "exit",
    "plateColor": "#3a7d44",
-   "audio": null,
+   "audio": {
+    "path": "audio/b10.m4a",
+    "sha256": "8ce13fd01f467d56fba30c9621e38d124c5c2f4e49c7110bdeb3ab14e2c98f3c",
+    "bytes": 9170,
+    "durationMs": 1310
+   },
    "reviewed": true
   },
   {
@@ -1523,7 +1563,12 @@
    },
    "pictogram": null,
    "plateColor": "#b9772a",
-   "audio": null,
+   "audio": {
+    "path": "audio/b11.m4a",
+    "sha256": "da5f6148ef2117cef8f1e441ebc7b5c5511df8b9ab2fe090796417658e218a7e",
+    "bytes": 8266,
+    "durationMs": 1304
+   },
    "reviewed": true
   },
   {
@@ -1545,7 +1590,12 @@
    },
    "pictogram": null,
    "plateColor": "#b9772a",
-   "audio": null,
+   "audio": {
+    "path": "audio/b12.m4a",
+    "sha256": "cfe4c6d3b0cef62101a013ccfbf43e3d8c5726f5066889601291f7c51a46c0be",
+    "bytes": 8879,
+    "durationMs": 1296
+   },
    "reviewed": true
   },
   {
@@ -1567,7 +1617,12 @@
    },
    "pictogram": null,
    "plateColor": "#b9772a",
-   "audio": null,
+   "audio": {
+    "path": "audio/b13.m4a",
+    "sha256": "9b8c8497184b294f9535498ee6c9e7a22b0052f56558db46535bdcf2eaeebd9f",
+    "bytes": 8343,
+    "durationMs": 1140
+   },
    "reviewed": true
   },
   {
@@ -1589,7 +1644,12 @@
    },
    "pictogram": null,
    "plateColor": "#b9772a",
-   "audio": null,
+   "audio": {
+    "path": "audio/b14.m4a",
+    "sha256": "044838d46c258c029b88874bc706113b5b00c4198b6b7bbe42ead6f4c79738a3",
+    "bytes": 13905,
+    "durationMs": 2208
+   },
    "reviewed": true
   },
   {
@@ -1611,7 +1671,12 @@
    },
    "pictogram": "noSmoking",
    "plateColor": "#c0392b",
-   "audio": null,
+   "audio": {
+    "path": "audio/b15.m4a",
+    "sha256": "b9c0db312011c9dfa32c7c8efa28ea4e421e16a16d7e057941e8a1b536848eb8",
+    "bytes": 6717,
+    "durationMs": 1064
+   },
    "reviewed": true
   },
   {
