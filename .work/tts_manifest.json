@@ -301,6 +301,18 @@
  },
  "b16": {
   "word": "촬영 금지",
+  "heard": "촬영 금지",
+  "ok": true,
+  "attempts": 1
+ },
+ "b17": {
+  "word": "출입 금지",
+  "heard": "출입 금지",
+  "ok": true,
+  "attempts": 1
+ },
+ "b18": {
+  "word": "미끄럼 주의",
   "heard": null,
   "ok": false,
   "attempts": 1
