@@ -67,7 +67,7 @@ API 키는 앱에 넣지 않고 중계 서버에만 둡니다. 서버 주소 없
 ├── prototype/                        ← 웹 프로토타입 원본 (index.html · app.js · data.js · 발음 mp3)
 ├── .work/                            ← 콘텐츠 제작 스크립트 (사진 수집, 발음 생성, 콘텐츠 팩·HTML 번들 만들기)
 ├── docs/                             ← 기획·설계·개발 기록 (아래 표)
-└── .github/workflows/android.yml     ← push마다 단위 테스트·아키텍처 규칙·Lint·릴리스 빌드
+└── .github/workflows/android.yml     ← android/ 가 바뀐 main push·PR 마다 단위 테스트·아키텍처 규칙·커버리지·Lint·릴리스 빌드
 ```
 
 ## 실행 방법
@@ -89,10 +89,10 @@ cd android
 ./gradlew assembleRelease      # 스토어에 올리지 않으므로 디버그 키로 서명한 설치용 APK
 ```
 
-테스트는 CI와 같은 명령으로 돌립니다.
+테스트는 CI([android.yml](.github/workflows/android.yml))와 같은 명령으로 돌립니다.
 
 ```bash
-./gradlew :domain:test :testing:test testDebugUnitTest lint
+./gradlew :domain:test :domain:jacocoTestCoverageVerification :testing:test testDebugUnitTest :app:compileReleaseUnitTestKotlin lint assembleRelease
 ```
 
 ### 3. 실제 경로 연결 (선택)
@@ -107,13 +107,13 @@ adb reverse tcp:8787 tcp:8787
 cd android && ./gradlew :app:installDebug -PapiBaseUrl=http://127.0.0.1:8787
 ```
 
-중계 서버 테스트는 `node --test server/`로 돌립니다. 지금 서버는 루프백 전용이며, 인터넷에 배포할 때는 https 주소로 `-PapiBaseUrl=https://...`를 넣습니다.
+중계 서버는 Node.js 18 이상에서 외부 패키지 없이 돕니다. 테스트는 `node --test server/relay.test.mjs`로 돌립니다(31개). 지금 서버는 루프백 전용이며, 인터넷에 배포할 때는 https 주소로 `-PapiBaseUrl=https://...`를 넣습니다.
 
 ## 문서
 
 | 문서 | 내용 |
 |---|---|
-| [docs/PRD_SRS.md](docs/PRD_SRS.md) | 요구사항 명세 (v2.5): 제품 범위, 수익 모델, 기능·비기능 요구사항, 데이터 모델, 사진 권리 원칙, 화면 목록 |
+| [docs/PRD_SRS.md](docs/PRD_SRS.md) | 요구사항 명세 (v2.6): 제품 범위, 수익 모델, 기능·비기능 요구사항, 데이터 모델, 사진 권리 원칙, 화면 목록 |
 | [docs/IMPLEMENTATION_DESIGN.md](docs/IMPLEMENTATION_DESIGN.md) | Android 구현 설계: 경량 헥사고날, 의존성 주입, TDD, 다국어, 테스트 케이스 |
 | [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) | 구현 계획: 21개 Phase, 요구사항과 기능 매핑 |
 | [docs/DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md) | 개발 기록: 진행 과정, 결정 기록, 검증 방식, 남은 과제 |
@@ -123,7 +123,7 @@ cd android && ./gradlew :app:installDebug -PapiBaseUrl=http://127.0.0.1:8787
 
 ## 개발 과정
 
-Git 이력만 읽어도 **요구사항 → 설계 → 구현 → 검증** 흐름이 보이도록 커밋을 나눴습니다. 2026-10-07부터 11-02까지 커밋 약 300개이며, 그중 버그 수정(`fix`) 커밋이 87개, 테스트(`test`) 커밋이 70개입니다. Android 코드는 Kotlin 파일 231개이고 그중 106개가 테스트입니다.
+Git 이력만 읽어도 **요구사항 → 설계 → 구현 → 검증** 흐름이 보이도록 커밋을 나눴습니다. 2026-10-07부터 11-02까지 커밋 약 300개이며, 그중 버그 수정(`fix`) 커밋이 87개, 테스트(`test`) 커밋이 70개입니다. Android 코드는 Kotlin 파일 231개이고 그중 105개가 테스트입니다.
 
 | 단계 | 날짜 | 내용 |
 |---|---|---|
@@ -160,7 +160,7 @@ Git 이력만 읽어도 **요구사항 → 설계 → 구현 → 검증** 흐름
 
 ### 콘텐츠 다시 만들기
 
-`.work/`의 스크립트는 모두 저장소 맨 위에서 실행합니다. 키는 저장소 맨 위 `.env`에 두며 Git에 올라가지 않습니다.
+`.work/`의 스크립트는 모두 저장소 맨 위에서 실행합니다. 키는 저장소 맨 위 `.env`에 두며 Git에 올라가지 않습니다. 아래 명령은 Windows의 `py` 기준이며, macOS·Linux에서는 `python3 -X utf8`로 바꿔 씁니다.
 
 | 하는 일 | 명령 | 필요한 키 |
 |---|---|---|

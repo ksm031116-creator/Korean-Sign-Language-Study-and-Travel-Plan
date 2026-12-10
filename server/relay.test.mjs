@@ -1,5 +1,5 @@
 // 중계 서버 테스트 (PRD §10.3). 카카오 API 는 가짜 fetch 로 흉내 낸다 — 키도 네트워크도 쓰지 않는다.
-// 실행: node --test server/
+// 실행: node --test server/relay.test.mjs  (최신 Node 는 폴더 인자 server/ 를 모듈 경로로 읽어 실패한다)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHandler, createRelayServer } from './relay.mjs';

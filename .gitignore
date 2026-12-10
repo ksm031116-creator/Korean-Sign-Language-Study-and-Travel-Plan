@@ -6,7 +6,7 @@
 __pycache__/
 *.py[cod]
 
-# 이전 버전 docx (최종본은 저장소 루트에 있다)
+# 이전 버전 docx (최종본은 docs/ 에 있다)
 .work/PRD_SRS_v1.0.docx
 
 # OS·편집기 부산물
