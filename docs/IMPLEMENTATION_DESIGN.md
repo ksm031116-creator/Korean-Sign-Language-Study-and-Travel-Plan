@@ -235,7 +235,7 @@ data class LearnUiState(
 
 ### 5.4 디자인 시스템
 
-화면 색·글자·간격은 디자인 시스템 **"Sign Korean"**([디자인 시스템](https://claude.ai/artifact/Hq267Dnf44Cf2DHVwmpEz2))의 토큰을 따른다. 화면 시안은 [디자인 캔버스](https://claude.ai/artifact/WDiZvUyad1Jhb2aiRrSa5n)에 있다(SC01·02·04 앞뒤·08·09·13·21). `ui.designsystem`의 Compose 테마는 이 토큰 이름을 그대로 쓴다.
+화면 색·글자·간격은 디자인 시스템 **"Sign Korean"**(디자인 시스템(작성자 전용 Claude 아티팩트, 비공개))의 토큰을 따른다. 화면 시안은 디자인 캔버스(작성자 전용 Claude 아티팩트, 비공개)에 있다(SC01·02·04 앞뒤·08·09·13·21). `ui.designsystem`의 Compose 테마는 이 토큰 이름을 그대로 쓴다.
 
 | 역할 | 토큰 | 값 |
 |---|---|---|
@@ -921,7 +921,7 @@ PRD §17.1 단계에 맞춘다. 각 단계는 **테스트 먼저**, 단계 끝�
 
 ## 14. 참고 자료
 
-- 디자인: [Sign Korean 디자인 시스템](https://claude.ai/artifact/Hq267Dnf44Cf2DHVwmpEz2) · [앱 화면 캔버스](https://claude.ai/artifact/WDiZvUyad1Jhb2aiRrSa5n)
+- 디자인: Sign Korean 디자인 시스템(작성자 전용 Claude 아티팩트, 비공개) · 앱 화면 캔버스(작성자 전용 Claude 아티팩트, 비공개)
 
 - [Android 앱 아키텍처 가이드](https://developer.android.com/topic/architecture)
 - [앱별 언어 설정](https://developer.android.com/guide/topics/resources/app-languages)
