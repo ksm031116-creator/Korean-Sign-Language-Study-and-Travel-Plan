@@ -7,7 +7,7 @@
 | 기간 | 2026-10-07 ~ 2026-10-20 |
 | 저장소 | https://github.com/ksm031116-creator/Korean-Sign-Language-Study-and-Travel-Plan |
 | 현재 버전 | PRD/SRS **v2.5**, 인터랙티브 프로토타입, Android 구현 설계·계획 |
-| 관련 문서 | [README.md](README.md) 저장소 안내 · [PRD_SRS.md](PRD_SRS.md) 요구사항 명세 · [BUGFIX_LOG.md](BUGFIX_LOG.md) 버그 수정 기록 |
+| 관련 문서 | [README.md](../README.md) 저장소 안내 · [PRD_SRS.md](PRD_SRS.md) 요구사항 명세 · [BUGFIX_LOG.md](BUGFIX_LOG.md) 버그 수정 기록 |
 
 이 문서는 기획 문서 분석부터 요구사항 재정의, 프로토타입 구현, 버그 수정, 학습 카드 재설계, 장소 사진 연동까지 **무엇을 왜 그렇게 결정했는지**를 순서대로 기록한다.
 

@@ -238,7 +238,7 @@ append_screens(doc, page, h, p, table)
 doc.core_properties.title='랜드마크 간판으로 배우는 한국어 PRD SRS 화면 명세'
 doc.core_properties.subject='모바일 앱 통합 요구사항 명세서'
 doc.core_properties.author=''
-out=ROOT/'랜드마크_간판_한국어앱_PRD_SRS.docx'
+out=ROOT/'docs'/'랜드마크_간판_한국어앱_PRD_SRS.docx'
 doc.save(out)
 print(out)
 print('paragraphs',len(doc.paragraphs),'tables',len(doc.tables))

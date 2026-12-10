@@ -4,7 +4,7 @@
 |---|---|
 | 문서 버전 | 1.0 초안 |
 | 작성일 | 2026-10-20 |
-| 기준 산출물 | [PRD_SRS.md](PRD_SRS.md) v2.5, 인터랙티브 프로토타입([prototype/](prototype/), [Sign_Korean_인터랙티브_디자인.html](Sign_Korean_인터랙티브_디자인.html)) |
+| 기준 산출물 | [PRD_SRS.md](PRD_SRS.md) v2.5, 인터랙티브 프로토타입([prototype/](../prototype/), [Sign_Korean_인터랙티브_디자인.html](../Sign_Korean_인터랙티브_디자인.html)) |
 | 목표 플랫폼 | Android (Kotlin, Jetpack Compose) |
 | 지원 언어 | UI·설명 언어 **영어(`en`)·일본어(`ja`)**, 학습 대상 언어 한국어(`ko`). 이후 언어 추가 |
 | 상태 | 구현 전 기술·구조 설계. §3.2의 확인 항목은 구현 전에 정한다 |

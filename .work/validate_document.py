@@ -5,7 +5,7 @@ from docx import Document
 from screen_detail import SCREENS
 
 root=Path(__file__).resolve().parent.parent
-path=root/'랜드마크_간판_한국어앱_PRD_SRS.docx'
+path=root/'docs'/'랜드마크_간판_한국어앱_PRD_SRS.docx'
 d=Document(path)
 text='\n'.join([p.text for p in d.paragraphs]+[c.text for t in d.tables for r in t.rows for c in r.cells])
 expected={f'SC{i:02d}' for i in range(1,21)}

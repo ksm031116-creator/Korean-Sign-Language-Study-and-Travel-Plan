@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $taskRoot = Split-Path -Parent $PSScriptRoot
-$taskInput = Join-Path $taskRoot '랜드마크_간판_한국어앱_PRD_SRS.docx'
+$taskInput = Join-Path $taskRoot 'docs\랜드마크_간판_한국어앱_PRD_SRS.docx'
 $taskOutput = Join-Path $PSScriptRoot 'render\requirements.pdf'
 New-Item -ItemType Directory -Path (Split-Path -Parent $taskOutput) -Force | Out-Null
 $taskWord = $null

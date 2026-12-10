@@ -70,11 +70,11 @@
 
 ### 문서 읽는 순서
 
-1. **[PRD_SRS.md](PRD_SRS.md)** (v2.5): 제품 범위, 수익 모델, 요구사항(FR 31 · NFR 10), 데이터 모델, 사진 권리 원칙, 검수 시나리오, 화면 목록
-2. **[DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)**: 기존 기획서 분석에서 사진 보충까지 10단계와 결정 기록 18건
-3. **[BUGFIX_LOG.md](BUGFIX_LOG.md)**: 버그 6건의 증상·원인·수정·검증, 재발 방지 체크리스트
-4. **[IMPLEMENTATION_DESIGN.md](IMPLEMENTATION_DESIGN.md)**: Android(Kotlin) 구현 설계 — 경량 헥사고날·의존성 주입·TDD, 영어·일본어 다국어, 테스트 케이스
-5. **[IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md)**: 1인 기준 구현 계획 — 21개 phase(phase당 3 man-day 이하), 요구사항·프로토타입 기능 매핑
+1. **[PRD_SRS.md](docs/PRD_SRS.md)** (v2.5): 제품 범위, 수익 모델, 요구사항(FR 31 · NFR 10), 데이터 모델, 사진 권리 원칙, 검수 시나리오, 화면 목록
+2. **[DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md)**: 기존 기획서 분석에서 사진 보충까지 10단계와 결정 기록 18건
+3. **[BUGFIX_LOG.md](docs/BUGFIX_LOG.md)**: 버그 6건의 증상·원인·수정·검증, 재발 방지 체크리스트
+4. **[IMPLEMENTATION_DESIGN.md](docs/IMPLEMENTATION_DESIGN.md)**: Android(Kotlin) 구현 설계 — 경량 헥사고날·의존성 주입·TDD, 영어·일본어 다국어, 테스트 케이스
+5. **[IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md)**: 1인 기준 구현 계획 — 21개 phase(phase당 3 man-day 이하), 요구사항·프로토타입 기능 매핑
 
 디자인 시안은 [앱 화면 캔버스](https://claude.ai/artifact/WDiZvUyad1Jhb2aiRrSa5n)와 [디자인 시스템](https://claude.ai/artifact/Hq267Dnf44Cf2DHVwmpEz2)에 있습니다(비공개 링크, 공유 전에는 소유자만 열람).
 
@@ -164,7 +164,7 @@ py -X utf8 .work/fetch_commons.py
 | 리뷰·지도·경로 | 샘플 리뷰와 개략도. 실제 공급자 연동 전 |
 | 발음 음성 | 브라우저 음성합성으로 대체. 명세는 사전 생성 TTS 파일 |
 
-전체 목록은 [DEVELOPMENT_LOG.md §7](DEVELOPMENT_LOG.md#7-남은-과제)에 있습니다.
+전체 목록은 [DEVELOPMENT_LOG.md §7](docs/DEVELOPMENT_LOG.md#7-남은-과제)에 있습니다.
 
 ---
 
